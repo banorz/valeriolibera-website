@@ -30,7 +30,7 @@ permalink: /counter/
   });
   function setNumber(value){
 
-    document.getElementById('counter-span').innerHTML=pad(value,calculatePadValue());
+    corrupt_setText(document.getElementById('counter-span'),pad(value,calculatePadValue()));
     document.getElementById('counter').scrollTop = document.getElementById('counter').scrollHeight;
     corrupt_init();
   }

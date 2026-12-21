@@ -27,6 +27,8 @@
 
 /* DESIGN SYSTEM & GLOBAL ACCENTS */
 :root {
+  --cursor-default: url('/assets/images/cursor_cross.svg') 12 12, crosshair;
+  --cursor-link: url('/assets/images/cursor_lock.svg') 12 12, pointer;
   --bg-primary: #ffffff;
   --text-primary: #000000;
   --text-secondary: #666666;
@@ -50,14 +52,18 @@ html, body {
 }
 
 body {
-  cursor: url('/assets/images/cursor_white.svg') 26 0, url('/assets/images/cursor_white.png') 26 0, pointer !important;
+  cursor: var(--cursor-default);
 }
 
 a {
   color: var(--text-primary);
   text-decoration: none;
-  cursor: url('/assets/images/cursor_black.svg') 26 0, url('/assets/images/cursor_black.png') 26 0, pointer !important;
+  cursor: var(--cursor-link);
   transition: opacity 0.2s;
+}
+
+button, label[for], .term-row {
+  cursor: var(--cursor-link);
 }
 
 a:hover {
@@ -120,7 +126,7 @@ canvas {
   align-items: center;
   width: 100%;
   min-height: 100vh;
-  padding: 40px 0 90px 0; /* bottom: room for the fixed diagnostics footer */
+  padding: 40px 0 64px 0; /* bottom: room for the fixed footer */
   box-sizing: border-box;
 }
 
@@ -148,6 +154,7 @@ canvas {
   display: block;
   height: 44px;
   width: auto;
+  aspect-ratio: 91 / 53;
   margin-bottom: 18px;
 }
 
@@ -311,7 +318,7 @@ canvas {
   opacity: 1;
 }
 
-/* SYSTEM DIAGNOSTICS BAR (FOOTER / BOTTOM) */
+/* FOOTER (fixed, single line) */
 .footer {
   position: fixed;
   bottom: 0;
@@ -319,79 +326,40 @@ canvas {
   width: 100%;
   z-index: 100;
   box-sizing: border-box;
-}
-
-.diag-panel {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 30px;
-  border-top: 2px solid var(--border-color);
+  gap: 20px;
+  padding: 10px 30px;
+  border-top: 1px solid var(--border-color);
   background: var(--bg-primary);
-  font-size: 0.8em;
-  z-index: 10;
-  position: relative;
-  box-sizing: border-box;
-}
-
-.diag-stats {
-  display: flex;
-  gap: 25px;
+  font-family: 'Supply', monospace;
+  font-size: 0.75em;
+  letter-spacing: 0.05em;
   color: var(--text-secondary);
 }
 
-.diag-stat-item span {
-  color: var(--text-primary);
-  font-weight: 500;
-}
-
-.diag-controls {
+.footer-left,
+.footer-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.diag-btn {
-  background: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.85em;
-  padding: 3px 12px;
-  cursor: pointer;
-  width: auto;
-  transition: all 0.2s;
-}
-
-.diag-btn:hover {
-  background: var(--text-primary);
-  color: var(--bg-primary);
-}
-
-.diag-btn.active {
-  background: var(--text-primary);
-  color: var(--bg-primary);
-  font-weight: bold;
-}
-
-.diag-meta {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.diag-meta a {
+.footer a {
   color: var(--text-secondary);
+  text-decoration: none;
 }
 
-.diag-meta a:hover {
+.footer a:hover {
   color: var(--text-primary);
+  text-decoration: underline;
   opacity: 1;
 }
 
-.cc-img {
-  height: 15px;
-  vertical-align: middle;
+.footer-lang strong {
+  color: var(--text-primary);
 }
 
 /* TERMINAL BLINK */
@@ -681,7 +649,7 @@ canvas {
   color: var(--bg-primary);
   border: 2px solid var(--border-color);
   padding: 12px 25px;
-  cursor: pointer;
+  cursor: var(--cursor-link);
   width: auto;
   transition: all 0.2s;
   display: inline-block;
@@ -776,7 +744,7 @@ canvas {
 }
 
 @media only screen and (max-width: 600px) {
-  /* Home: the diagnostics panel gets tall, so let it flow after the menu */
+  /* Home: the footer wraps to two lines, so let it flow after the menu */
   .home-body .footer {
     position: relative;
   }
@@ -803,25 +771,40 @@ canvas {
     padding: 3px 8px;
   }
   
-  .diag-panel {
+  .footer {
     flex-direction: column;
-    gap: 15px;
-    padding: 15px;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 15px;
     text-align: center;
   }
-  
-  .diag-stats {
-    flex-direction: column;
-    gap: 8px;
-  }
-  
-  .diag-controls {
+
+  .footer-left,
+  .footer-right {
     justify-content: center;
-    width: 100%;
   }
   
   #counter {
     font-size: 20px;
     height: 50vh;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .terminal-blink::after {
+    animation: none;
+    opacity: 1;
+  }
+  .item-disappear {
+    animation: none;
+  }
+  .avatar-glitch-wrapper::after {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

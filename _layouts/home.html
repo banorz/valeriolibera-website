@@ -14,7 +14,16 @@
       <script>
         function initParticles(chaos){
           chaos =  1 + chaos*4
-          chaosSpeed =  chaos*2
+          var chaosSpeed =  chaos*2
+          // Reduced motion: draw a still field, unless CHAOS was chosen explicitly.
+          var still = corrupt_reducedMotion() && corrupt_mode() !== 'chaos'
+
+          // Stop the previous instance (rAF loop + canvas). destroypJS sets
+          // pJSDom to null, so restore the array particlesJS() pushes onto.
+          if (window.pJSDom) {
+            window.pJSDom.forEach(function (dom) { dom.pJS.fn.vendors.destroypJS() })
+          }
+          window.pJSDom = []
 
           particlesJS("particles-js", {
             "particles": {
@@ -67,11 +76,15 @@
                 "enable": true,
                 "distance": 100*(chaos),
                 "color": "#898989",
+                // particles.js 2.0 converts the color only at the end of init(),
+                // but with move disabled it already draws lines during init():
+                // pre-set the rgb value (must match "color") to avoid a TypeError.
+                "color_rgb_line": { "r": 137, "g": 137, "b": 137 },
                 "opacity": 0.3928359549120531,
                 "width": 1
               },
               "move": {
-                "enable": true,
+                "enable": !still,
                 "speed": (chaosSpeed),
                 "direction": "none",
                 "random": false,
@@ -89,7 +102,7 @@
               "detect_on": "window",
               "events": {
                 "onhover": {
-                  "enable": true,
+                  "enable": !still,
                   "mode": "repulse"
                 },
                 "onclick": {

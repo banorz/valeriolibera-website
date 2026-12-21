@@ -4,25 +4,37 @@ var counterURL = "https://api.counterapi.dev/v1/valeriolibera/visits";
 function counterPageHit(){
   $.ajax({
    url: counterURL + "/up",
-   type: 'GET',
-   success: function(response){
-     if (response && response.count !== undefined) {
-       updateVisitsUI(response.count);
-     }
-   }
+   type: 'GET'
   });
 }
 
+// Single-flight: while a stats request is in flight, later calls just queue
+// their callbacks on it. The queue is cleared when the request completes.
+var counterStatsWaiters = null;
+
 function counterGetStats(callback,errorCallback){
+  var waiter = { ok: callback, fail: errorCallback };
+  if (counterStatsWaiters) {
+    counterStatsWaiters.push(waiter);
+    return;
+  }
+  var waiters = counterStatsWaiters = [waiter];
+
+  function fail(){
+    counterStatsWaiters = null;
+    waiters.forEach(function(w){ if (w.fail) w.fail(); });
+  }
+
   // Appending the trailing slash directly avoids the HTTP 301 redirect which strips CORS headers
   $.ajax({
    url: counterURL + "/",
    type: 'GET',
    success: function(response) {
      if(response==null||response.count==null){
-       if (errorCallback) errorCallback();
+       fail();
        return;
      }
+     counterStatsWaiters = null;
 
      var value = response.count;
      var mockResponse = {
@@ -31,25 +43,10 @@ function counterGetStats(callback,errorCallback){
        max_value: 20
      };
 
-     if(callback!=null){
-       callback(mockResponse);
-     }
-     
-     updateVisitsUI(value);
+     waiters.forEach(function(w){ if (w.ok) w.ok(mockResponse); });
    },
-   error: function(){
-     if(errorCallback!=null){
-       errorCallback();
-     }
-   }
+   error: fail
   });
-}
-
-function updateVisitsUI(value) {
-  var visitsEl = document.getElementById("diag-visits");
-  if (visitsEl) {
-    visitsEl.innerHTML = value;
-  }
 }
 
 $(function(){

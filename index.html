@@ -4,7 +4,7 @@ title: pages.home
 ---
 
 <div class="term-layout">
-  <img class="term-logo" src="{{ "/assets/images/logo.png" | prepend: site.baseurl_root }}" alt="Valerio Libera Logo">
+  <img class="term-logo" src="{{ "/assets/images/logo-thin.svg" | prepend: site.baseurl_root }}" alt="Valerio Libera Logo">
   <div class="term-boot">VALERIOLIBERA.IT // SYS_INIT_OK</div>
 
   <h1 class="term-name" aria-label="Valerio Libera"><span class="corrupt-text">Valerio Libera</span></h1>
@@ -37,26 +37,68 @@ title: pages.home
 </div>
 
 <script>
-  initParticles(null);
-  corrupt_checkProbability(function(){
-    initParticles(currentCorruptionProbability);
-  });
+  // Particles follow the glitch engine (CHAOS / AUTO / ORDER). The footer
+  // runs corrupt_checkProbability() after this script: if the probability is
+  // known synchronously the event arrives before DOMContentLoaded and the
+  // fallback below is skipped; otherwise the fallback draws a default field
+  // until the AJAX result comes in.
+  (function () {
+    var lastProbability; // undefined = particles not started yet
+    function applyParticles(p) {
+      p = Number(p) || 0;
+      if (p === lastProbability) return;
+      lastProbability = p;
+      initParticles(p);
+    }
+    window.addEventListener('corruptionchange', function (e) {
+      applyParticles(e.detail.probability);
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+      if (lastProbability === undefined) applyParticles(null);
+    });
+  })();
 
   (function () {
     var home = document.getElementById('main-home');
     var rows = document.querySelectorAll('#term-menu .term-row');
+    var pending = null;
+
+    function cancelPending() {
+      if (!pending) return;
+      pending.done = true;
+      clearTimeout(pending.timer);
+      home.removeEventListener('animationend', pending.go);
+      pending = null;
+    }
 
     function leaveTo(url) {
-      var done = false;
-      function go() {
-        if (done) return;
-        done = true;
+      cancelPending();
+      if (corrupt_reducedMotion()) {
         window.location.href = url;
+        return;
       }
-      home.addEventListener('animationend', go, { once: true });
+      var p = { done: false, timer: null, go: null };
+      p.go = function () {
+        if (p.done) return;
+        p.done = true;
+        clearTimeout(p.timer);
+        home.removeEventListener('animationend', p.go);
+        if (pending === p) pending = null;
+        window.location.href = url;
+      };
+      pending = p;
+      home.addEventListener('animationend', p.go, { once: true });
       home.classList.add('item-disappear');
-      setTimeout(go, 600);
+      p.timer = setTimeout(p.go, 600);
     }
+
+    // Coming back via the bfcache restores the page with the fade-out class
+    // still applied (opacity 0): reset it and drop any pending navigation.
+    window.addEventListener('pagehide', cancelPending);
+    window.addEventListener('pageshow', function () {
+      cancelPending();
+      home.classList.remove('item-disappear');
+    });
 
     rows.forEach(function (row) {
       if (row.hasAttribute('data-external')) return;

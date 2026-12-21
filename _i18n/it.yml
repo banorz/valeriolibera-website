@@ -3,6 +3,7 @@ global:
   workinprogress: lavori in corso.
   description: Ingegnere Informatico, Sviluppatore Software, Sviluppatore Web Full Stack, Analista Software, Sviluppatore App
   keywords: HTML,CSS,PHP,Full-Stack,Software,App,JavaScript,Ingegnere,Sviluppatore,Mobile
+  vat_label: P.IVA
 pages:
   home: home
   info: info
@@ -31,7 +32,7 @@ contact:
   shortmessage: inserisci il tuo messaggio breve
   emailmessage: scrivi la tua e-mail
   disabled: disabilitato
-  footer: --- Sede legale<br>Valerio Libera<br>Via S.Tommaso d'Aquino, 7 00136 Roma<br>Partita IVA - 15188751000<br>
+  footer: --- Sede legale<br>Valerio Libera<br>Via Val Santerno 26 00141 Roma<br>Partita IVA - 15188751000<br>
   yourname: -- your name
   yourmail: -- your e-mail
   yournumber: -- your number

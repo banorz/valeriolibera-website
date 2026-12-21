@@ -3,6 +3,7 @@ global:
   workinprogress: work in progress.
   description: Computer Engineer, Software Developer, Full Stack Web Developer, Software Analyst, App Development
   keywords: HTML,CSS,PHP,Full-Stack,Software,App,JavaScript,Engineer,Developer,Mobile
+  vat_label: VAT
 pages:
   home: home
   info: info
@@ -31,7 +32,7 @@ contact:
   shortmessage: write your short message
   emailmessage: write your email
   disabled: disabled
-  footer: --- Legal address ---<br>Valerio Libera<br>Via S.Tommaso d'Aquino, 7 00136 Roma<br>VAT number - 15188751000<br>
+  footer: --- Legal address ---<br>Valerio Libera<br>Via Val Santerno 26 00141 Roma<br>VAT number - 15188751000<br>
   yourname: -- your name
   yourmail: -- your e-mail
   yournumber: -- your number

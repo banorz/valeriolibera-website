@@ -1,11 +1,17 @@
 <footer class="footer">
-  <div class="diag-panel">
-    <!-- Left: Meta and Language -->
-    <div class="diag-meta">
-      <a rel="license" href="http://creativecommons.org/licenses/by/4.0/" target="_blank">
-        <img class="cc-img" alt="Creative Commons License" src="https://i.creativecommons.org/l/by/4.0/80x15.png" />
-      </a>
-      <span>|</span>
+  <div class="footer-left">
+    <span>Valerio Libera</span>
+    <span class="footer-sep">&middot;</span>
+    <span>{% t global.vat_label %} 15188751000</span>
+    <span class="footer-sep">&middot;</span>
+    <a rel="license noopener" href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
+  </div>
+  <div class="footer-right">
+    <a href="https://github.com/{{ site.github_pagename }}" target="_blank" rel="noopener">github &#8599;</a>
+    <span class="footer-sep">&middot;</span>
+    <a href="https://linkedin.com/in/{{ site.linkedin_pagename }}" target="_blank" rel="noopener">linkedin &#8599;</a>
+    <span class="footer-sep">&middot;</span>
+    <span class="footer-lang">
       {% if site.lang == "en" %}
         {% capture link_ita %}{{ site.baseurl_root }}/it{{ page.url }}{% endcapture %}
         <strong>ENG</strong> / <a href="{{ link_ita }}">ITA</a>
@@ -13,56 +19,11 @@
         {% capture link_eng %}{{ site.baseurl_root }}{{ page.url }}{% endcapture %}
         <a href="{{ link_eng }}">ENG</a> / <strong>ITA</strong>
       {% endif %}
-    </div>
-
-    <!-- Center: System Diagnostics Stats -->
-    <div class="diag-stats">
-      <div class="diag-stat-item">SYS_STATUS: <span style="color: #00bb00; font-weight: bold;">ONLINE</span></div>
-      <div class="diag-stat-item">
-        <a href="{{ site.baseurl }}/counter/" style="color: inherit; text-decoration: none;">
-          VISITS: <span id="diag-visits" style="color: var(--text-primary); font-weight: bold; text-decoration: underline;">---</span>
-        </a>
-      </div>
-      <div class="diag-stat-item">GLITCH_PROB: <span id="diag-prob">0.0%</span></div>
-      <div class="diag-stat-item">ENGINE_MODE: <span id="diag-mode">AUTO</span></div>
-    </div>
-
-    <!-- Right: Glitch Override Controls -->
-    <div class="diag-controls">
-      <span>OVERRIDE:</span>
-      <button class="diag-btn" id="btn-chaos" onclick="setForcedMode('chaos')">[ CHAOS ]</button>
-      <button class="diag-btn" id="btn-auto" onclick="setForcedMode(null)">[ AUTO ]</button>
-      <button class="diag-btn" id="btn-order" onclick="setForcedMode('order')">[ ORDER ]</button>
-    </div>
+    </span>
   </div>
 
   <script>
     corrupt_checkProbability();
     corrupt_init();
-    
-    // Highlight active control button based on local state
-    function updateActiveButtonUI() {
-      const mode = localStorage.getItem("corrupt_forcedMode") || null;
-      document.getElementById('btn-chaos').classList.remove('active');
-      document.getElementById('btn-auto').classList.remove('active');
-      document.getElementById('btn-order').classList.remove('active');
-      
-      if (mode === 'chaos') {
-        document.getElementById('btn-chaos').classList.add('active');
-      } else if (mode === 'order') {
-        document.getElementById('btn-order').classList.add('active');
-      } else {
-        document.getElementById('btn-auto').classList.add('active');
-      }
-    }
-    
-    updateActiveButtonUI();
-    
-    // Wrap around native function to also update buttons UI
-    const originalSetForcedMode = setForcedMode;
-    setForcedMode = function(mode) {
-      originalSetForcedMode(mode);
-      updateActiveButtonUI();
-    };
   </script>
 </footer>

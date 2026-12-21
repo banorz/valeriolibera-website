@@ -49,7 +49,7 @@ permalink: /info/
 <script>
   // Add a cyber-glitch effect to the avatar
   const avatar = document.getElementById('glitch-avatar');
-  if (avatar) {
+  if (avatar && !corrupt_reducedMotion()) {
     const sizes = [100, 200, 300, 50, 400];
     setInterval(() => {
       // Randomly tweak the size parameter of Gravatar to simulate a pixelation/resolution glitch
