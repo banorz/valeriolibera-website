@@ -1,12 +1,46 @@
 <head>
-  <title> {% t global.title %} </title>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8;" />
+  {% if site.lang == "en" %}
+  <script>
+    // Device language: the English pages (no prefix) send Italian browsers to
+    // /it/, unless the visitor explicitly picked English in the footer switch.
+    // Only emitted on English pages, so the Italian ones can never loop.
+    (function () {
+      try {
+        var pref = localStorage.getItem('vl-lang');
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        if (pref === 'it' || (!pref && /^it(?![a-z])/i.test(nav))) {
+          location.replace('{{ site.baseurl_root }}/it{{ page.url }}' + location.search + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  {% endif %}
+  <script>
+    // Theme before first paint: saved choice, else the system preference.
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('vl-theme');
+        if (saved === 'dark' || saved === 'light') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <title> {% t global.title %} </title>
   <meta name="keywords" content="{% t global.keywords %}">
   <meta name="description" content="{% t global.description %}">
   <meta name="google-site-verification" content="JOii6fJV7s7NL0_OOAKQW023EqmueCWd73XcUvDCeUU" />
   <META NAME="geo.position" CONTENT="41.874664; 12.523595">
   <META NAME="geo.placename" CONTENT="Italy">
   <META NAME="geo.region" CONTENT="ita">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}{{ site.baseurl_root }}{{ page.url }}">
+  <link rel="alternate" hreflang="it" href="{{ site.url }}{{ site.baseurl_root }}/it{{ page.url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ site.baseurl_root }}{{ page.url }}">
   <link rel="icon" type="image/svg+xml" href='{{ "/assets/images/favicon.svg" | prepend: site.baseurl_root }}'>
   <link rel="shortcut icon" type="image/png" href='{{ "/assets/images/icon.png" | prepend: site.baseurl_root }}'>
   <meta name="og:title" property="og:title" content="{% t global.title %}">
@@ -14,10 +48,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- javascript includes -->
-  <script src='{{ "/assets/js/modernizr-custom.js" | prepend: site.baseurl_root }}'></script>
-  <script src='{{ "/assets/js/jquery-3.3.1.min.js" | prepend: site.baseurl_root }}'></script>
   <script src='{{ "/assets/js/counter.js" | prepend: site.baseurl_root }}'></script>
   <script src='{{ "/assets/js/corruption.js" | prepend: site.baseurl_root }}'></script>
+  <script src='{{ "/assets/js/site.js" | prepend: site.baseurl_root }}'></script>
     <!-- css includes -->
   <link rel="stylesheet" href='{{ "/css/main.css" | prepend: site.baseurl_root }}'>
 

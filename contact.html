@@ -42,6 +42,7 @@ permalink: /contact/
     </div>
     
     <button class="contact-btn" onclick="send()">{% t contact.send %}</button>
+    <p class="form-hint">{% t contact.form_hint %}</p>
   </div>
 
   <!-- Right Side: Details & Coordinates -->
@@ -49,19 +50,21 @@ permalink: /contact/
     <div class="info-box" style="margin-bottom: 0;">
       <h3 style="font-size: 1.1em; margin-bottom: 20px;">[ COORDINATES ]</h3>
       
-      <div style="display: flex; flex-direction: column; gap: 15px;">
+      <div class="contact-rows">
         <div class="contact-item">
-          <img class="icon-contact" src='{{ "/assets/images/ic_phone.png" | prepend: site.baseurl_root }}' alt="Phone">
+          <span class="contact-key">tel</span>
           <a href="tel:+393515409359">+39 3515409359</a>
+          <button type="button" class="copy-btn" data-copy="+393515409359">[ {% t contact.copy %} ]</button>
         </div>
-        
+
         <div class="contact-item">
-          <img class="icon-contact" src='{{ "/assets/images/ic_mail.png" | prepend: site.baseurl_root }}' alt="Email">
+          <span class="contact-key">mail</span>
           <a href="mailto:contact@valeriolibera.it">contact@valeriolibera.it</a>
+          <button type="button" class="copy-btn" data-copy="contact@valeriolibera.it">[ {% t contact.copy %} ]</button>
         </div>
-        
+
         <div class="contact-item">
-          <img class="icon-contact" src='{{ "/assets/images/ic_location.png" | prepend: site.baseurl_root }}' alt="Location">
+          <span class="contact-key">loc</span>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=00141+Roma" target="_blank" rel="noopener">00141 - Roma</a>
         </div>
       </div>
@@ -71,32 +74,11 @@ permalink: /contact/
           - network.presence
         </span>
         <div class="social-links">
-          <a href="https://facebook.com/{{ site.facebook_pagename }}" target="_blank">
-            <img class="icon-social" src='{{ "/assets/images/facebook.png" | prepend: site.baseurl_root }}' alt="Facebook">
-          </a>
-          <a href="https://twitter.com/{{ site.twitter_pagename }}" target="_blank">
-            <img class="icon-social" src='{{ "/assets/images/twitter.png" | prepend: site.baseurl_root }}' alt="Twitter">
-          </a>
-          <a href="https://linkedin.com/in/{{ site.linkedin_pagename }}" target="_blank">
-            <img class="icon-social" src='{{ "/assets/images/linkedin.png" | prepend: site.baseurl_root }}' alt="LinkedIn">
-          </a>
-          <a href="https://github.com/{{ site.github_pagename }}" target="_blank">
-            <img class="icon-social" src='{{ "/assets/images/github.png" | prepend: site.baseurl_root }}' alt="GitHub">
-          </a>
+          <a class="ulink" href="https://github.com/{{ site.github_pagename }}" target="_blank" rel="noopener">github &#8599;</a>
+          <a class="ulink" href="https://linkedin.com/in/{{ site.linkedin_pagename }}" target="_blank" rel="noopener">linkedin &#8599;</a>
+          <a class="ulink" href="https://twitter.com/{{ site.twitter_pagename }}" target="_blank" rel="noopener">twitter &#8599;</a>
+          <a class="ulink" href="https://facebook.com/{{ site.facebook_pagename }}" target="_blank" rel="noopener">facebook &#8599;</a>
         </div>
-      </div>
-
-      <div style="border-top: 1px solid var(--border-muted); margin-top: 25px; padding-top: 20px;">
-        <span style="font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); display: block; margin-bottom: 10px;">
-          {% t contact.dm %}
-        </span>
-        <div style="display: flex; gap: 10px; align-items: center;">
-          <input class="contact-field" style="margin-top: 0; padding: 6px 10px; font-size: 0.85em;" disabled placeholder="{% t contact.shortmessage %}" type="text">
-          <button class="contact-btn" style="padding: 6px 15px; font-size: 0.8em;" disabled>{% t contact.send %}</button>
-        </div>
-        <span style="font-size: 0.75em; color: var(--text-secondary); display: block; margin-top: 5px;">
-          {% t global.workinprogress %}
-        </span>
       </div>
     </div>
     
@@ -105,3 +87,46 @@ permalink: /contact/
     </div>
   </div>
 </div>
+
+<script>
+  // [ copy ] buttons next to phone and e-mail.
+  (function () {
+    var copiedLabel = '[ {% t contact.copied %} ]';
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(function () {
+          if (!fallbackCopy(text)) throw new Error('copy failed');
+        });
+      }
+      return fallbackCopy(text) ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+    }
+
+    var buttons = document.querySelectorAll('.copy-btn');
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var label = btn.textContent;
+      var timer = null;
+      btn.addEventListener('click', function () {
+        copyText(btn.getAttribute('data-copy')).then(function () {
+          btn.textContent = copiedLabel;
+          clearTimeout(timer);
+          timer = setTimeout(function () { btn.textContent = label; }, 1500);
+        }, function () {});
+      });
+    });
+  })();
+</script>

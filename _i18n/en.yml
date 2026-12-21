@@ -1,9 +1,11 @@
 global:
   title: Valerio Libera - Software Engineer
-  workinprogress: work in progress.
   description: Computer Engineer, Software Developer, Full Stack Web Developer, Software Analyst, App Development
   keywords: HTML,CSS,PHP,Full-Stack,Software,App,JavaScript,Engineer,Developer,Mobile
   vat_label: VAT
+  theme_light: LIGHT
+  theme_dark: DARK
+  skip_to_content: "Skip to content"
 pages:
   home: home
   info: info
@@ -14,6 +16,7 @@ pages:
   music: music
 home:
   description: Software & Audio Engineer
+  intro: "I build web platforms, native mobile apps and complex software architectures, with a pragmatic, people-first approach."
   hint_info: "about me"
   hint_work: "projects"
   hint_contact: "get in touch"
@@ -24,12 +27,13 @@ info:
   network: Human beings feel the need to unite and form a network, the reason is that when you are in a group the challenges of life are easier to overcome. In the field of technology this is even more true, as the challenges become more and more complex day after day. I believe in the value of communication and in the need to form a network of professionals that are also very different from each other. A network that allows you to carry out projects in less time, with more sustainable costs and with greater humanity.
   cv: link cv
 contact:
-  dm: send me a direct message
   email: send me an e-mail
   other: other contacts
   send: send
+  copy: copy
+  copied: copied
+  form_hint: "Opens your mail app with the message filled in."
   message: message
-  shortmessage: write your short message
   emailmessage: write your email
   disabled: disabled
   footer: --- Legal address ---<br>Valerio Libera<br>Via Val Santerno 26 00141 Roma<br>VAT number - 15188751000<br>

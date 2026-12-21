@@ -36,6 +36,41 @@
   --border-color: #000000;
   --border-muted: #e0e0e0;
   --grid-line: rgba(0, 0, 0, 0.03);
+  --bg-elevated: #fbfbfb;                    /* boxes and tags on the page background */
+  --bg-translucent: rgba(255, 255, 255, 0.85); /* sticky command bar */
+  --tint: rgba(0, 0, 0, 0.02);               /* hover/active fill */
+  --tint-faint: rgba(0, 0, 0, 0.01);         /* focused fields */
+  --shadow-color: rgba(0, 0, 0, 0.06);       /* card hover */
+  --shadow-color-faint: rgba(0, 0, 0, 0.05); /* avatar offset */
+  --shadow-color-strong: rgba(0, 0, 0, 0.1); /* focused fields offset */
+  --text-on-inverse-muted: #bdbdbd;          /* secondary text on inverted rows */
+  color-scheme: light;
+}
+
+/* DARK THEME (set on <html> by the inline script in _includes/head.html) */
+[data-theme="dark"] {
+  --bg-primary: #0a0a0a;
+  --text-primary: #f2f2f2;
+  --text-secondary: #9a9a9a;
+  --accent-color: #f2f2f2;
+  --border-color: #f2f2f2;
+  --border-muted: #2a2a2a;
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --bg-elevated: #121212;
+  --bg-translucent: rgba(10, 10, 10, 0.85);
+  --tint: rgba(255, 255, 255, 0.04);
+  --tint-faint: rgba(255, 255, 255, 0.02);
+  --shadow-color: rgba(255, 255, 255, 0.06);
+  --shadow-color-faint: rgba(255, 255, 255, 0.08);
+  --shadow-color-strong: rgba(255, 255, 255, 0.14);
+  --text-on-inverse-muted: #5a5a5a;
+  color-scheme: dark;
+}
+
+/* Black line-art images (logo) become white on the dark background.
+   Work screenshots and the avatar are photos: never inverted. */
+[data-theme="dark"] .term-logo {
+  filter: invert(1);
 }
 
 /* GLOBAL RESET & BASICS */
@@ -140,6 +175,42 @@ canvas {
   box-sizing: border-box;
 }
 
+/* TEXT LINKS (underlined, inverted on hover) */
+.ulink {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.ulink:hover,
+.ulink:focus-visible {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  opacity: 1;
+  outline: none;
+}
+
+/* SKIP LINK (visible only when focused) */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 8px 14px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  transform: translateY(-110%);
+}
+
+.skip-link:focus {
+  transform: none;
+  opacity: 1;
+  outline: none;
+}
+
 /* TERMINAL LAYOUT (HOME PAGE) */
 .term-layout {
   position: relative;
@@ -180,8 +251,25 @@ canvas {
 
 .term-tagline {
   color: var(--text-secondary);
-  margin: 0 0 28px 0;
+  margin: 0 0 10px 0;
   letter-spacing: 0.05em;
+}
+
+.term-intro {
+  color: var(--text-secondary);
+  font-size: 0.9em;
+  line-height: 1.6;
+  margin: 0 0 14px 0;
+}
+
+.term-links {
+  font-size: 0.85em;
+  margin: 0 0 28px 0;
+}
+
+.term-sep {
+  color: var(--text-secondary);
+  margin: 0 0.6ch;
 }
 
 .term-menu {
@@ -235,7 +323,7 @@ canvas {
 .term-row:hover .term-hint,
 .term-row:focus-visible .term-tag,
 .term-row:focus-visible .term-hint {
-  color: #bdbdbd;
+  color: var(--text-on-inverse-muted);
 }
 
 .term-keys {
@@ -266,7 +354,7 @@ canvas {
   align-items: center;
   padding: 20px 30px;
   border-bottom: 2px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--bg-translucent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   position: sticky;
@@ -314,7 +402,7 @@ canvas {
 .command-link:hover, .command-link.active {
   color: var(--text-primary);
   border: 1px solid var(--border-color);
-  background: rgba(0, 0, 0, 0.02);
+  background: var(--tint);
   opacity: 1;
 }
 
@@ -360,6 +448,30 @@ canvas {
 
 .footer-lang strong {
   color: var(--text-primary);
+}
+
+/* Theme switch: same look as the ENG / ITA links. The active option is
+   styled from <html data-theme>, so it is right before any JS runs. */
+.footer-toggle {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--text-secondary);
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.footer-toggle:hover,
+.footer-toggle:focus-visible {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+:root:not([data-theme="dark"]) .footer-toggle[data-set-theme="light"],
+[data-theme="dark"] .footer-toggle[data-set-theme="dark"] {
+  color: var(--text-primary);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 /* TERMINAL BLINK */
@@ -424,7 +536,7 @@ canvas {
 
 .work-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(0,0,0,0.06);
+  box-shadow: 0 12px 25px var(--shadow-color);
 }
 
 .work-image-wrapper {
@@ -494,7 +606,7 @@ canvas {
   font-size: 0.8em;
   border: 1px solid var(--border-muted);
   padding: 4px 10px;
-  background: #fbfbfb;
+  background: var(--bg-elevated);
   color: var(--text-secondary);
   letter-spacing: 0.05em;
   transition: all 0.2s;
@@ -510,7 +622,7 @@ canvas {
   border-color: var(--border-color);
   color: var(--text-primary);
   font-weight: 500;
-  background: rgba(0, 0, 0, 0.02);
+  background: var(--tint);
 }
 
 /* INFO SECTION & GLITCH AVATAR */
@@ -528,7 +640,7 @@ canvas {
   height: 180px;
   border: 2px solid var(--border-color);
   overflow: hidden;
-  box-shadow: 5px 5px 0px rgba(0,0,0,0.05);
+  box-shadow: 5px 5px 0px var(--shadow-color-faint);
 }
 
 .avatar-glitch-wrapper::before {
@@ -577,7 +689,7 @@ canvas {
 .info-box {
   border: 1px solid var(--border-muted);
   padding: 20px;
-  background: #fbfbfb;
+  background: var(--bg-elevated);
   margin-bottom: 25px;
 }
 
@@ -628,6 +740,7 @@ canvas {
   padding: 10px;
   border: 2px solid var(--border-color);
   background: var(--bg-primary);
+  color: var(--text-primary);
   width: 100%;
   box-sizing: border-box;
   outline: none;
@@ -635,8 +748,8 @@ canvas {
 }
 
 .contact-field:focus, textarea:focus {
-  background: rgba(0, 0, 0, 0.01);
-  box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+  background: var(--tint-faint);
+  box-shadow: 4px 4px 0px var(--shadow-color-strong);
 }
 
 .contact-btn {
@@ -673,34 +786,60 @@ canvas {
   gap: 20px;
 }
 
+.contact-rows {
+  display: grid;
+  grid-template-columns: 4ch auto auto;
+  justify-content: start;
+  align-items: baseline;
+  column-gap: 2ch;
+  row-gap: 15px;
+}
+
 .contact-item {
-  display: flex;
-  align-items: center;
-  gap: 15px;
+  display: contents;
   font-size: 0.95em;
 }
 
-.icon-contact {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
+.contact-key {
+  grid-column: 1; /* every item starts a new row, with or without [ copy ] */
+  color: var(--text-secondary);
+  font-size: 0.85em;
+}
+
+.contact-item > a {
+  overflow-wrap: anywhere;
+}
+
+.copy-btn {
+  min-width: 12ch;
+  text-align: right;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 0.8em;
+  color: var(--text-secondary);
+  background: none;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  color: var(--text-primary);
+}
+
+.form-hint {
+  margin: 12px 0 0 0;
+  font-size: 0.75em;
+  color: var(--text-secondary);
 }
 
 .social-links {
   display: flex;
-  gap: 15px;
+  flex-wrap: wrap;
+  gap: 8px 2ch;
   margin-top: 10px;
-}
-
-.icon-social {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-  transition: transform 0.2s;
-}
-
-.icon-social:hover {
-  transform: translateY(-2px);
+  font-size: 0.85em;
 }
 
 /* COUNTER GRID */

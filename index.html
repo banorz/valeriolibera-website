@@ -9,6 +9,16 @@ title: pages.home
 
   <h1 class="term-name" aria-label="Valerio Libera"><span class="corrupt-text">Valerio Libera</span></h1>
   <p class="term-tagline"><span class="terminal-blink">{% t home.description %}</span></p>
+  <p class="term-intro">{% t home.intro %}</p>
+  <p class="term-links">
+    <a class="ulink" href='{{ "/assets/CV.pdf" | prepend: site.baseurl_root }}' target="_blank" rel="noopener">cv &#8599;</a>
+    <span class="term-sep">&middot;</span>
+    <a class="ulink" href="https://github.com/{{ site.github_pagename }}" target="_blank" rel="noopener">github &#8599;</a>
+    <span class="term-sep">&middot;</span>
+    <a class="ulink" href="https://linkedin.com/in/{{ site.linkedin_pagename }}" target="_blank" rel="noopener">linkedin &#8599;</a>
+    <span class="term-sep">&middot;</span>
+    <a class="ulink" href="mailto:{{ site.email }}">email</a>
+  </p>
 
   <nav class="term-menu" id="term-menu">
     <a class="term-row" href="{{ site.baseurl }}/info/" data-key="1">

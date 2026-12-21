@@ -1,9 +1,11 @@
 global:
   title: Valerio Libera - Sviluppatore Software
-  workinprogress: lavori in corso.
   description: Ingegnere Informatico, Sviluppatore Software, Sviluppatore Web Full Stack, Analista Software, Sviluppatore App
   keywords: HTML,CSS,PHP,Full-Stack,Software,App,JavaScript,Ingegnere,Sviluppatore,Mobile
   vat_label: P.IVA
+  theme_light: CHIARO
+  theme_dark: SCURO
+  skip_to_content: "Vai al contenuto"
 pages:
   home: home
   info: info
@@ -14,6 +16,7 @@ pages:
   music: musica
 home:
   description: Software & Audio Engineer
+  intro: "Sviluppo piattaforme web, applicazioni mobile native e architetture software complesse, con un approccio pragmatico e orientato alle persone."
   hint_info: "chi sono"
   hint_work: "progetti"
   hint_contact: "scrivimi"
@@ -21,15 +24,16 @@ home:
   keys: "[1-4] per navigare"
 info:
   aboutme: Ho ottenuto la laurea in Ingegneria Informatica nel 2016, ma lavoro in campo informatico da sempre. Fino ai 20 anni ho avuto esperienze da sistemista e tecnico, in seguito mi sono mosso verso lo sviluppo di software e l'analisi di architetture sempre più complesse. Attualmente lavoro come libero professionista.
-  network: Gli esseri umani sentono il bisogno di unirsi e di formare una rete, la ragione è che quando si è in gruppo le sfide della vita sono più semplici da superare. Nel campo della tecnologia questo è ancora più vero, poichè le sfide diventano giorno dopo giorno sempre più complesse Credo nel valore della comunicazione e nella necessità di formare una rete di professionalità anche molto diverse tra loro. Una rete che permetta di realizzare progetti in tempo minore, con costi più sostenibili e con un'umanità maggiore.
+  network: Gli esseri umani sentono il bisogno di unirsi e di formare una rete, la ragione è che quando si è in gruppo le sfide della vita sono più semplici da superare. Nel campo della tecnologia questo è ancora più vero, poiché le sfide diventano giorno dopo giorno sempre più complesse. Credo nel valore della comunicazione e nella necessità di formare una rete di professionalità anche molto diverse tra loro. Una rete che permetta di realizzare progetti in tempo minore, con costi più sostenibili e con un'umanità maggiore.
   cv: link cv
 contact:
-  dm: inviami un messaggio diretto
   email: inviami una e-mail
   other: o contattami qua
   send: invia
+  copy: copia
+  copied: copiato
+  form_hint: "Apre il tuo programma di posta con il messaggio già compilato."
   message: messaggio
-  shortmessage: inserisci il tuo messaggio breve
   emailmessage: scrivi la tua e-mail
   disabled: disabilitato
   footer: --- Sede legale<br>Valerio Libera<br>Via Val Santerno 26 00141 Roma<br>Partita IVA - 15188751000<br>

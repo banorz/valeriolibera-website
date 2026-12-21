@@ -17,7 +17,7 @@ permalink: /counter/
       return s
   }
   var total
-  $(function() {
+  document.addEventListener('DOMContentLoaded', function() {
     setNumber(0);
     counterGetStats(function(response){
       total = response.total
@@ -25,7 +25,7 @@ permalink: /counter/
 
     })
   });
-  $( window ).resize(function() {
+  window.addEventListener('resize', function() {
     setNumber(total)
   });
   function setNumber(value){

@@ -7,17 +7,17 @@
     <a rel="license noopener" href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
   </div>
   <div class="footer-right">
-    <a href="https://github.com/{{ site.github_pagename }}" target="_blank" rel="noopener">github &#8599;</a>
-    <span class="footer-sep">&middot;</span>
-    <a href="https://linkedin.com/in/{{ site.linkedin_pagename }}" target="_blank" rel="noopener">linkedin &#8599;</a>
+    <span class="footer-theme">
+      <button type="button" class="footer-toggle" data-set-theme="light" aria-pressed="false">{% t global.theme_light %}</button> / <button type="button" class="footer-toggle" data-set-theme="dark" aria-pressed="false">{% t global.theme_dark %}</button>
+    </span>
     <span class="footer-sep">&middot;</span>
     <span class="footer-lang">
       {% if site.lang == "en" %}
         {% capture link_ita %}{{ site.baseurl_root }}/it{{ page.url }}{% endcapture %}
-        <strong>ENG</strong> / <a href="{{ link_ita }}">ITA</a>
+        <strong>ENG</strong> / <a href="{{ link_ita }}" data-lang="it" hreflang="it">ITA</a>
       {% elsif site.lang == "it" %}
         {% capture link_eng %}{{ site.baseurl_root }}{{ page.url }}{% endcapture %}
-        <a href="{{ link_eng }}">ENG</a> / <strong>ITA</strong>
+        <a href="{{ link_eng }}" data-lang="en" hreflang="en">ENG</a> / <strong>ITA</strong>
       {% endif %}
     </span>
   </div>

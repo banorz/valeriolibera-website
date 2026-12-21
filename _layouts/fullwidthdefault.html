@@ -4,10 +4,11 @@
   {% include head.html %}
 
   <body class="default-body">
+    <a class="skip-link" href="#main-content">{% t global.skip_to_content %}</a>
 
     {% include header.html %}
 
-    <div class="main-div limitless">
+    <div class="main-div limitless" id="main-content">
         <h2>pages.{% t page.title %}</h2>
         {{ content }}
     </div>
