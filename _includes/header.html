@@ -1,9 +1,4 @@
-{% if page.layout == 'home' %}
-  <!-- Minimalist branding on Home page -->
-  <div class="home-header" style="margin: 20px; font-size: 0.8em; letter-spacing: 0.1em; color: var(--text-secondary); text-align: left;">
-    VALERIOLIBERA.IT // SYS_INIT_OK
-  </div>
-{% else %}
+{% unless page.layout == 'home' %}
   <!-- Persistent Command Bar on Subpages -->
   <header class="command-bar">
     <a href="{{ site.baseurl }}/" class="command-logo">
@@ -24,4 +19,4 @@
       </a>
     </nav>
   </header>
-{% endif %}
+{% endunless %}

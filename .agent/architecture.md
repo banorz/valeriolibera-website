@@ -13,8 +13,8 @@
 - `_layouts/` - Layout di pagina (`default.html`, `home.html`, `fullwidthdefault.html`).
 - `_works/` - Collezione Jekyll dei progetti/esperienze lavorative (ogni progetto ha un file markdown).
 - `assets/` - Asset statici, font `Supply`, script javascript custom e librerie, immagini dei progetti.
-- `css/main.css` - File CSS principale contenente l'intero design system e gli stili HUD.
-- `index.html` - Home page del sito con il diagramma interattivo.
+- `css/main.css` - File CSS principale contenente l'intero design system e gli stili della home a terminale.
+- `index.html` - Home page del sito in stile terminale: colonna singola con nome (glitch), tagline e menu numerato (link reali, tasti 1–4).
 - `info.html` - Pagina "Info / About me".
 - `work.html` - Pagina del portfolio dei progetti.
 - `contact.html` - Pagina per i contatti con form integrato.

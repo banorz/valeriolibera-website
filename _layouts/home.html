@@ -19,7 +19,7 @@
           particlesJS("particles-js", {
             "particles": {
               "number": {
-                "value": 20*chaos*2.2,
+                "value": 18*chaos,
                 "density": {
                   "enable": true,
                   "value_area": 800
@@ -44,7 +44,7 @@
                 }
               },
               "opacity": {
-                "value": 0.5,
+                "value": 0.35,
                 "random": false,
                 "anim": {
                   "enable": false,
@@ -132,12 +132,9 @@
       </script>
     </div>
     <div id="main-home">
-      <div id="perspectivized">
-          {{ content }}
-      </div>
+      {{ content }}
     </div>
     {% include footer.html %}
-      <script src='{{ "/assets/js/mouse-3d-perspective.js" | prepend: site.baseurl_root }}'></script>
   </body>
 
 

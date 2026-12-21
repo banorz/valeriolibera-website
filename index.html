@@ -3,135 +3,84 @@ layout: home
 title: pages.home
 ---
 
-<div class="hud-layout" id="hud-container">
-  <!-- SVG connections container -->
-  <svg id="hud-svg" class="hud-connections" aria-hidden="true">
-    <path id="path-info" class="hud-path" d="" />
-    <path id="path-work" class="hud-path" d="" />
-    <path id="path-contact" class="hud-path" d="" />
-    <path id="path-music" class="hud-path" d="" />
-  </svg>
+<div class="term-layout">
+  <img class="term-logo" src="{{ "/assets/images/logo.png" | prepend: site.baseurl_root }}" alt="Valerio Libera Logo">
+  <div class="term-boot">VALERIOLIBERA.IT // SYS_INIT_OK</div>
 
-  <!-- Node 01: Info -->
-  <div class="hud-node top-left" id="node-info" onclick="animateAndGoToSection('info')">
-    <div class="node-tag">01 //</div>
-    <div class="node-label">{% t pages.info %}</div>
-  </div>
+  <h1 class="term-name" aria-label="Valerio Libera"><span class="corrupt-text">Valerio Libera</span></h1>
+  <p class="term-tagline"><span class="terminal-blink">{% t home.description %}</span></p>
 
-  <!-- Node 02: Work -->
-  <div class="hud-node top-right" id="node-work" onclick="animateAndGoToSection('work')">
-    <div class="node-tag">02 //</div>
-    <div class="node-label">{% t pages.work %}</div>
-  </div>
+  <nav class="term-menu" id="term-menu">
+    <a class="term-row" href="{{ site.baseurl }}/info/" data-key="1">
+      <span class="term-tag">01</span>
+      <span class="term-label">{% t pages.info %}</span>
+      <span class="term-hint">{% t home.hint_info %}</span>
+    </a>
+    <a class="term-row" href="{{ site.baseurl }}/work/" data-key="2">
+      <span class="term-tag">02</span>
+      <span class="term-label">{% t pages.work %}</span>
+      <span class="term-hint">{{ site.works.size }} {% t home.hint_work %}</span>
+    </a>
+    <a class="term-row" href="{{ site.baseurl }}/contact/" data-key="3">
+      <span class="term-tag">03</span>
+      <span class="term-label">{% t pages.contact %}</span>
+      <span class="term-hint">{% t home.hint_contact %}</span>
+    </a>
+    <a class="term-row" href="https://www.kloakarecords.it/" target="_blank" rel="noopener" data-key="4" data-external>
+      <span class="term-tag">04</span>
+      <span class="term-label">{% t pages.music %}</span>
+      <span class="term-hint">{% t home.hint_music %} &#8599;</span>
+    </a>
+  </nav>
 
-  <!-- Central Identity -->
-  <div class="hud-identity" id="main-identity">
-    <div class="hud-logo-wrapper">
-      <img class="logo-image" src="{{ "/assets/images/logo.png" | prepend: site.baseurl_root }}" alt="Valerio Libera Logo">
-    </div>
-    <div class="hud-info-box">
-      <span class="terminal-blink">{% t home.description %}</span>
-    </div>
-  </div>
-
-  <!-- Node 03: Contact -->
-  <div class="hud-node bottom-left" id="node-contact" onclick="animateAndGoToSection('contact')">
-    <div class="node-tag">03 //</div>
-    <div class="node-label">{% t pages.contact %}</div>
-  </div>
-
-  <!-- Node 04: Music -->
-  <div class="hud-node bottom-right" id="node-music" onclick="window.open('https://www.kloakarecords.it/', '_blank')">
-    <div class="node-tag">04 //</div>
-    <div class="node-label">{% t pages.music %}</div>
-  </div>
+  <p class="term-keys">{% t home.keys %}</p>
 </div>
 
 <script>
-  initParticles(null)
+  initParticles(null);
   corrupt_checkProbability(function(){
-    initParticles(currentCorruptionProbability)
-  })
-
-  function drawConnections() {
-    const svg = document.getElementById('hud-svg');
-    if (!svg) return;
-    const centerEl = document.getElementById('main-identity');
-    const nodes = [
-      { id: 'node-info', pathId: 'path-info' },
-      { id: 'node-work', pathId: 'path-work' },
-      { id: 'node-contact', pathId: 'path-contact' },
-      { id: 'node-music', pathId: 'path-music' }
-    ];
-    if (!centerEl) return;
-    
-    // Hide paths on mobile viewports
-    if (window.innerWidth <= 900) {
-      nodes.forEach(node => {
-        const pathEl = document.getElementById(node.pathId);
-        if (pathEl) pathEl.setAttribute('d', '');
-      });
-      return;
-    }
-    
-    const centerRect = centerEl.getBoundingClientRect();
-    const containerRect = svg.getBoundingClientRect();
-    
-    const cx = centerRect.left - containerRect.left + centerRect.width / 2;
-    const cy = centerRect.top - containerRect.top + centerRect.height / 2;
-    
-    nodes.forEach(node => {
-      const nodeEl = document.getElementById(node.id);
-      const pathEl = document.getElementById(node.pathId);
-      if (!nodeEl || !pathEl) return;
-      
-      const nodeRect = nodeEl.getBoundingClientRect();
-      const nx = nodeRect.left - containerRect.left + nodeRect.width / 2;
-      const ny = nodeRect.top - containerRect.top + nodeRect.height / 2;
-      
-      // Draw circuit-style step connections
-      pathEl.setAttribute('d', `M ${cx} ${cy} L ${nx} ${cy} L ${nx} ${ny}`);
-    });
-  }
-
-  // Set up connection lines active states
-  const connectionNodes = [
-    { id: 'node-info', pathId: 'path-info' },
-    { id: 'node-work', pathId: 'path-work' },
-    { id: 'node-contact', pathId: 'path-contact' },
-    { id: 'node-music', pathId: 'path-music' }
-  ];
-  
-  connectionNodes.forEach(node => {
-    const el = document.getElementById(node.id);
-    if (el) {
-      el.addEventListener('mouseenter', () => {
-        const path = document.getElementById(node.pathId);
-        if (path) path.classList.add('active');
-      });
-      el.addEventListener('mouseleave', () => {
-        const path = document.getElementById(node.pathId);
-        if (path) path.classList.remove('active');
-      });
-    }
+    initParticles(currentCorruptionProbability);
   });
 
-  window.addEventListener('resize', drawConnections);
-  window.addEventListener('load', drawConnections);
-  // Redraw when fonts load
-  if (document.fonts) {
-    document.fonts.ready.then(drawConnections);
-  }
-  setTimeout(drawConnections, 200);
+  (function () {
+    var home = document.getElementById('main-home');
+    var rows = document.querySelectorAll('#term-menu .term-row');
 
-  function animateAndGoToSection(section) {
-    document.getElementById("main-home").addEventListener('animationend', () => {
-      goToSection(section)
+    function leaveTo(url) {
+      var done = false;
+      function go() {
+        if (done) return;
+        done = true;
+        window.location.href = url;
+      }
+      home.addEventListener('animationend', go, { once: true });
+      home.classList.add('item-disappear');
+      setTimeout(go, 600);
+    }
+
+    rows.forEach(function (row) {
+      if (row.hasAttribute('data-external')) return;
+      row.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        leaveTo(row.href);
+      });
     });
-    document.getElementById("main-home").classList.add("item-disappear")
-  }
 
-  function goToSection(section){
-    window.open("{{ site.baseurl }}/" + section + "/", "_self");
-  }
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON' || t.isContentEditable)) return;
+      if (e.key < '1' || e.key > '4' || e.key.length !== 1) return;
+      var row = document.querySelector('#term-menu .term-row[data-key="' + e.key + '"]');
+      if (!row) return;
+      e.preventDefault();
+      if (row.hasAttribute('data-external')) {
+        window.open(row.href, '_blank', 'noopener');
+      } else {
+        row.focus();
+        leaveTo(row.href);
+      }
+    });
+  })();
 </script>
