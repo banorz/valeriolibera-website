@@ -9,7 +9,7 @@ Sito personale minimalista e tech-style di Valerio Libera, Software Engineer, re
 ## Quick Facts
 - **Branch Strategy**: `master` per produzione/pubblicazione (tramite GitHub Pages), `feature/*` per lo sviluppo.
 - **Configurazione**: `_config.yml` contiene le configurazioni del sito Jekyll (inclusi i plugin multilingua `jekyll-multiple-languages-plugin`).
-- **Ambiente locale**: Docker Compose con immagine `bretfisher/jekyll-serve` su porta 4000.
+- **Ambiente locale**: Docker Compose con immagine `ruby:3.1` (Jekyll 4.2.2 non gira su Ruby ≥3.2) su porta 4000; `bundle install` all'avvio, gemme in named volume `bundle_cache` (più lento solo la prima volta).
 
 ## Comandi Frequenti
 - Avviare ambiente di sviluppo locale con Docker:

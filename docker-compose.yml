@@ -2,9 +2,18 @@
 
 services:
   jekyll:
-    image: bretfisher/jekyll-serve
+    # Ruby fissato a 3.1: Jekyll 4.2.2 / Liquid 4.0.3 (vedi Gemfile.lock)
+    # non girano su Ruby >= 3.2 (es. "cannot load such file -- logger").
+    image: ruby:3.1
+    working_dir: /site
     volumes:
       - .:/site
+      # gemme in un named volume: non vengono reinstallate a ogni avvio
+      # e non finiscono nel repo
+      - bundle_cache:/usr/local/bundle
     ports:
       - '4000:4000'
-    command: bundle exec jekyll serve --force_polling -H 0.0.0.0 -P 4000 --config _config.yml,_config_dev.yml
+    command: sh -c "bundle install && bundle exec jekyll serve --force_polling -H 0.0.0.0 -P 4000 --config _config.yml,_config_dev.yml"
+
+volumes:
+  bundle_cache:
