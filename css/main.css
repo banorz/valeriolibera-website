@@ -811,9 +811,6 @@ canvas {
 }
 
 .copy-btn {
-  min-width: 12ch;
-  text-align: right;
-  white-space: nowrap;
   font: inherit;
   font-size: 0.8em;
   color: var(--text-secondary);

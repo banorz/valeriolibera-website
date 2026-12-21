@@ -31,7 +31,7 @@ contact:
   other: other contacts
   send: send
   copy: copy
-  copied: copied
+  copied: "done"
   form_hint: "Opens your mail app with the message filled in."
   message: message
   emailmessage: write your email

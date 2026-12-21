@@ -31,7 +31,7 @@ contact:
   other: o contattami qua
   send: invia
   copy: copia
-  copied: copiato
+  copied: "fatto"
   form_hint: "Apre il tuo programma di posta con il messaggio già compilato."
   message: messaggio
   emailmessage: scrivi la tua e-mail
