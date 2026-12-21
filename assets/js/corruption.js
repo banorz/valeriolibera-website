@@ -1,12 +1,15 @@
 var corrupt_intervals = []
 var defaultCorruptionProbability = 0.035
-var minCorruption = 0.005
-var maxCorruption = 0.33
 var currentCorruptionProbability = defaultCorruptionProbability
 // Forced mode lives in memory for the current page only ('chaos' | 'order' | null).
 var corrupt_forcedMode = null;
 // Cleanup: older versions persisted the forced mode; drop the stale key.
 try { localStorage.removeItem("corrupt_forcedMode"); } catch (e) {}
+// Cleanup: the probability used to be cached from the (removed) visit counter.
+try {
+  localStorage.removeItem("corruption");
+  localStorage.removeItem("lastCorruptionCheck");
+} catch (e) {}
 var corrupt_reducedMotionCache = null;
 
 // Single source for the user's "reduce motion" preference (read once per page).
@@ -49,69 +52,10 @@ function corrupt_checkProbability(callback){
     return;
   }
 
-  var dataCheck = localStorage.getItem("lastCorruptionCheck");
-  if(dataCheck==null){
-    corrupt_getProbability(callback)
-    return;
-  }
-  var current = new Date(formatDate(new Date()));
-  var given = new Date(formatDate(dataCheck));
-  if(given < current){
-    corrupt_getProbability(callback)
-    return;
-  }else{
-    var corruption = localStorage.getItem("corruption");
-    if(corruption==null){
-      localStorage.removeItem("lastCorruptionCheck")
-      corrupt_getProbability(callback)
-      return;
-    }
-    if(corruption==0){
-      localStorage.removeItem("corruption")
-      localStorage.removeItem("lastCorruptionCheck")
-      corrupt_getProbability(callback)
-      return;
-    }
-    currentCorruptionProbability = parseFloat(corruption);
-    if(callback!=null){
-      callback()
-    }
-    corrupt_init()
-  }
+  currentCorruptionProbability = defaultCorruptionProbability;
+  if(callback!=null) callback();
+  corrupt_init();
   corrupt_notifyChange();
-}
-
-function formatDate(date) {
-  var date = new Date(date);
-  var hours = date.getHours();
-  var minutes = '00';
-  var strTime = hours + ':' + minutes;
-  return (date.getMonth()+1) + "/" + date.getDate() + "/" + date.getFullYear() + "  " + strTime;
-}
-
-function corrupt_getProbability(callback){
-  counterGetStats(function(result){
-    var maxValue = result.max_value
-    var lastHourCount = result.last_hour
-    var corruption = lastHourCount/maxValue/3
-    corruption = corrupt_clamp(corruption,minCorruption,maxCorruption)
-    var current = new Date()
-    localStorage.setItem("lastCorruptionCheck",formatDate(current))
-    localStorage.setItem("corruption",corruption)
-    currentCorruptionProbability=parseFloat(corruption);
-    if(callback!=null){
-      callback()
-    }
-    corrupt_init()
-    corrupt_notifyChange();
-  },function(){
-    currentCorruptionProbability=defaultCorruptionProbability;
-    if(callback!=null){
-      callback()
-    }
-    corrupt_init()
-    corrupt_notifyChange();
-  })
 }
 
 function corrupt_init(){
