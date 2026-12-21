@@ -5,7 +5,7 @@ title: pages.home
 
 <div class="term-layout">
   <img class="term-logo" src="{{ "/assets/images/logo.svg" | prepend: site.baseurl_root }}" alt="Valerio Libera Logo">
-  <div class="term-boot">VALERIOLIBERA.IT // SYS_INIT_OK</div>
+  <div class="term-boot">VALERIOLIBERA.IT</div>
 
   <h1 class="term-name" aria-label="Valerio Libera"><span class="corrupt-text">Valerio Libera</span></h1>
   <p class="term-tagline"><span class="terminal-blink">{% t home.description %}</span></p>
@@ -29,7 +29,7 @@ title: pages.home
     <a class="term-row" href="{{ site.baseurl }}/work/" data-key="2">
       <span class="term-tag">02</span>
       <span class="term-label">{% t pages.work %}</span>
-      <span class="term-hint">{{ site.works.size }} {% t home.hint_work %}</span>
+      <span class="term-hint">{% t home.hint_work %}</span>
     </a>
     <a class="term-row" href="{{ site.baseurl }}/contact/" data-key="3">
       <span class="term-tag">03</span>
