@@ -22,5 +22,5 @@ Sito personale minimalista e tech-style di Valerio Libera, Software Engineer, re
 ## Flowchart Troubleshooting
 Quando l'utente segnala problemi, controlla in quest'ordine:
 1. **Errore di build Jekyll**: Controlla i log di Docker (`docker compose logs`) per identificare plugin mancanti o errori nei file YAML/Markdown.
-2. **Text Corruption non funzionante**: Verifica che l'URL di `counterURL` in `assets/js/counter.js` risponda correttamente e che non ci siano errori CORS in console.
+2. **Text Corruption non funzionante**: Verifica in console che `corruption.js` sia caricato (stampa `> chaos()  order()  auto()`) e che gli elementi abbiano la classe `.corrupt-text`.
 3. **Mancata traduzione**: Controlla i file di traduzione sotto `_i18n/en.yml` e `_i18n/it.yml` e assicurati che la chiave usata nel tag `{% t ... %}` esista in entrambi.

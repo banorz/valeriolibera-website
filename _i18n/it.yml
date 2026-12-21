@@ -12,7 +12,6 @@ pages:
   work: lavoro
   blog: blog
   contact: contatto
-  counter: voi
   music: musica
 home:
   description: Software & Audio Engineer
@@ -49,8 +48,6 @@ works:
   description_egy: App per dispositivi Android e Windows che permette di esplorare i contenuti di Altair 4 Multimedia riguardanti l'Antico Egitto. L'app è stata sviluppata in ambiente nativo e ha un focus sull'interattività multimediale.
   name_kids: Happy Kids Games
   description_kids: Esperienza come sviluppatore per framework Corona SDK, realizzazione di un gioco educativo 2D per piattaforme Android/iOS
-  name_soul: Sito Statico realizzato con Jekyll
-  description_soul: Programmato il sito di Soul Film Production utilizzando HTML/CSS/JS in ambiente Jekyll. Grafica e layout sono stati realizzati da Daniele Moscioni.
   name_cordo: Manutenzione app Cordova
   description_cordo: Manutenzione e sviluppo di nuove feature per App realizzate da StepApp con tecnologia Cordova. Le app sono state create per un cliente che lavora in ambito medico.
   name_mela:  Full Stack Web Developer e Mobile Lead Developer

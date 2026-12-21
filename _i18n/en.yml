@@ -12,7 +12,6 @@ pages:
   work: work
   blog: blog
   contact: contact
-  counter: you
   music: music
 home:
   description: Software & Audio Engineer
@@ -49,8 +48,6 @@ works:
   description_egy: Developed Ancient Egypt 3D, an app for Android and Windows devices which permits to explore Altair 4 multimedia contents about Egypt. The app is developed in a native environment and is focused on multimedia interactions.<br>
   name_kids: Happy Kids Games
   description_kids: Experience as Corona SDK developer in making Educational 2D Game for Android/iOS platforms
-  name_soul: Static Website with Jekyll
-  description_soul: Coded Soul Film Production website as static website using HTML/CSS/JS in Jekyll environment. Graphics and Layout were made by Daniele Moscioni.
   name_cordo: Cordova App Maintenance
   description_cordo: Maintenance and development of new features for some apps made by StepApp. The apps were realized using Cordova Framework for a client in the medical field.
   name_mela:  Full Stack Web Developer and Mobile Lead Developer

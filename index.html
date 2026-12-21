@@ -7,7 +7,7 @@ title: pages.home
   <img class="term-logo" src="{{ "/assets/images/logo.svg" | prepend: site.baseurl_root }}" alt="Valerio Libera Logo">
   <div class="term-boot">VALERIOLIBERA.IT</div>
 
-  <h1 class="term-name" aria-label="Valerio Libera"><span class="corrupt-text">Valerio Libera</span></h1>
+  <h1 class="term-name">Valerio Libera</h1>
   <p class="term-tagline"><span class="terminal-blink">{% t home.description %}</span></p>
   <p class="term-intro">{% t home.intro %}</p>
   <p class="term-links">
@@ -48,10 +48,9 @@ title: pages.home
 
 <script>
   // Particles follow the glitch engine (CHAOS / AUTO / ORDER). The footer
-  // runs corrupt_checkProbability() after this script: if the probability is
-  // known synchronously the event arrives before DOMContentLoaded and the
-  // fallback below is skipped; otherwise the fallback draws a default field
-  // until the AJAX result comes in.
+  // runs corrupt_checkProbability() after this script, which emits the event
+  // synchronously before DOMContentLoaded, so the fallback below is normally
+  // skipped.
   (function () {
     var lastProbability; // undefined = particles not started yet
     function applyParticles(p) {

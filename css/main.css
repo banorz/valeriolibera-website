@@ -839,24 +839,6 @@ canvas {
   font-size: 0.85em;
 }
 
-/* COUNTER GRID */
-#counter {
-  word-break: break-all;
-  width: 100%;
-  overflow: hidden;
-  font-size: 32px;
-  line-height: 1.4;
-  letter-spacing: 0.05em;
-  font-family: 'Supply', monospace;
-  font-weight: 200;
-  border: 2px solid var(--border-color);
-  padding: 20px;
-  background: var(--bg-primary);
-  box-sizing: border-box;
-  margin-top: 20px;
-  height: 60vh;
-}
-
 /* RESPONSIVE DESIGN */
 @media only screen and (max-width: 900px) {
   .term-layout {
@@ -918,11 +900,6 @@ canvas {
   .footer-left,
   .footer-right {
     justify-content: center;
-  }
-  
-  #counter {
-    font-size: 20px;
-    height: 50vh;
   }
 }
 
