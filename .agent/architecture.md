@@ -12,7 +12,7 @@
 - `_includes/` - Frammenti HTML riutilizzabili (`head.html`, `header.html`, `footer.html`, `works.html`).
 - `_layouts/` - Layout di pagina (`default.html`, `home.html`, `fullwidthdefault.html`).
 - `_works/` - Collezione Jekyll dei progetti/esperienze lavorative (ogni progetto ha un file markdown).
-- `assets/` - Asset statici, font `Supply`, script javascript custom e librerie, immagini dei progetti. Logo in SVG: `assets/images/logo.svg` (pieno), `logo-thin.svg` (sottile, usato nella home), `favicon.svg` (quadrato, chiaro/scuro via `prefers-color-scheme`); i PNG (`logo-white.png` per `og:image`, `icon.png` come ripiego) restano.
+- `assets/` - Asset statici, font `Supply`, script javascript custom e librerie, immagini dei progetti. Logo in SVG: `assets/images/logo.svg` (usato nella home), `favicon.svg` (quadrato, chiaro/scuro via `prefers-color-scheme`); i PNG (`logo-white.png` per `og:image`, `icon.png` come ripiego) restano.
 - `css/main.css` - File CSS principale contenente l'intero design system e gli stili della home a terminale.
 - `index.html` - Home page del sito in stile terminale: colonna singola con nome (glitch), tagline, breve descrizione (`home.intro`), riga di link testuali (cv · github · linkedin · email) e menu numerato (link reali, tasti 1–4).
 - `info.html` - Pagina "Info / About me".
