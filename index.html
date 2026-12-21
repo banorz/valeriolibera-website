@@ -1,1 +1,373 @@
-<!DOCTYPE html> <html lang="en"> <head> <title> Valerio Libera - Software Engineer </title> <meta http-equiv="Content-Type" content="text/html; charset=utf-8;"/> <meta name="keywords" content="HTML,CSS,PHP,Full-Stack,Software,App,JavaScript,Engineer,Developer,Mobile"> <meta name="description" content="Computer Engineer, Software Developer, Full Stack Web Developer, Software Analyst, App Development"> <meta name="google-site-verification" content="JOii6fJV7s7NL0_OOAKQW023EqmueCWd73XcUvDCeUU"/> <META NAME="geo.position" CONTENT="41.874664; 12.523595"> <META NAME="geo.placename" CONTENT="Italy"> <META NAME="geo.region" CONTENT="ita"> <link rel="shortcut icon" type="image/png" href='/assets/images/icon.png'> <meta name="og:title" property="og:title" content="Valerio Libera - Software Engineer"> <meta property="og:image" content="/assets/images/logo-white.png"/> <meta name="viewport" content="width=device-width, initial-scale=1"> <script src='/assets/js/modernizr-custom.js'></script> <script src='/assets/js/jquery-3.3.1.min.js'></script> <script src='/assets/js/counter.js'></script> <script src='/assets/js/corruption.js'></script> <link rel="stylesheet" href='/css/main.css'> </head> <body class="home-body"> <div class="responsive-text"> <div class="home-header"><a class="" href="/"> valeriolibera.it </a></div> </div> <div id="particles-js"> <script src='/assets/js/particles.js'></script> <script>function initParticles(e){e=1+4*e,chaosSpeed=2*e,particlesJS("particles-js",{particles:{number:{value:20*e*2.2,density:{enable:!0,value_area:800}},color:{value:"#898989"},shape:{type:"circle",stroke:{width:0,color:"#000000"},polygon:{nb_sides:10*e},image:{src:"img/github.svg",width:100,height:100}},opacity:{value:.5,random:!1,anim:{enable:!1,speed:1,opacity_min:.1,sync:!0}},size:{value:3,random:!0,anim:{enable:!1,speed:5*chaosSpeed,size_min:.1,sync:!1}},line_linked:{enable:!0,distance:100*e,color:"#898989",opacity:.3928359549120531,width:1},move:{enable:!0,speed:chaosSpeed,direction:"none",random:!1,straight:!1,out_mode:"out",bounce:!1,attract:{enable:!1,rotateX:600,rotateY:1200}}},interactivity:{detect_on:"window",events:{onhover:{enable:!0,mode:"repulse"},onclick:{enable:!1,mode:"push"},resize:!0},modes:{grab:{distance:50,line_linked:{opacity:1}},bubble:{distance:100,size:40,duration:.001,opacity:8,speed:.001},repulse:{distance:100,duration:.01,velocity:1},push:{particles_nb:4},remove:{particles_nb:2}}},retina_detect:!0})}</script> </div> <div id="main-home"> <div id="perspectivized"> <div class="flow-diagram center-content"> <div class="flow-level"> <div class="align-center" id="main-logo" onclick="toggleMenu();"><img class="logo-image" src="/assets/images/logo.png"></div> <div class="vertical-line"></div> <div id="dummy-menu"></div> <div id="main-menu"> <div id="home-info"><span class="terminal-blink">Software Engineer<br>Software Analyst</span></div> <div class="vertical-line" id="home-vertical-pre-menu"></div> <div class="flow-level"> <ul class="with-horizontal-line"> <li> <div class="vertical-line"></div> <h2 id="menu-info" class="menu-h2" onclick="animateAndGoToSection(document.getElementById('menu-info'))">info</h2> </li><li> <div class="vertical-line"></div> <h2 id="menu-works" class="menu-h2" onclick="animateAndGoToSection(document.getElementById('menu-works'))">work</h2> </li> <li> <div class="vertical-line"></div> <h2 id="menu-contacts" class="menu-h2" onclick="animateAndGoToSection(document.getElementById('menu-contacts'))">contact</h2> </li> </ul> </div> </div> </div> </div> <script>function toggleMenu(){var e=document.getElementById("dummy-menu"),n=document.getElementById("main-menu");isShown?(e.style.display="block",n.style.height="0px",isShown=!1,localStorage.removeItem("isShown")):(e.style.display="none",n.style.height="100%",isShown=!0,localStorage.setItem("isShown",!0))}function animateAndGoToSection(e){"menu-blog"!=e.id?(document.getElementById("main-home").addEventListener("animationend",()=>{goToSection(e.id)}),document.getElementById("main-home").classList.add("item-disappear")):window.open("https://blog.valeriolibera.it","_blank")}function goToSection(e){switch(e){case"menu-info":window.open("info","_self");break;case"menu-works":window.open("work","_self");break;case"menu-contacts":window.open("contact","_self")}}initParticles(null),corrupt_checkProbability(function(){initParticles(currentCorruptionProbability)});var isShown=!1;toggleMenu();</script> </div> </div> <footer class="footer"> <div class="footer-container"> <span> <a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img class="cc-img" alt="Licenza Creative Commons" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/80x15.png"/></a> </span> <span> eng <a href="/it/">ita</a> - <a href='/'>home</a> <a href='/counter'>you</a> <a href="/contact">contact</a> </span> </div> <script>corrupt_checkProbability(),corrupt_init();</script> </footer> <script src='/assets/js/mouse-3d-perspective.js'></script> </body> </html>
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8;" />
+  
+  <script>
+    // Device language: the English pages (no prefix) send Italian browsers to
+    // /it/, unless the visitor explicitly picked English in the footer switch.
+    // Only emitted on English pages, so the Italian ones can never loop.
+    (function () {
+      try {
+        var pref = localStorage.getItem('vl-lang');
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        if (pref === 'it' || (!pref && /^it(?![a-z])/i.test(nav))) {
+          location.replace('/it/' + location.search + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  
+  <script>
+    // Theme before first paint: saved choice, else the system preference.
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('vl-theme');
+        if (saved === 'dark' || saved === 'light') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <title> Valerio Libera - Software Engineer </title>
+  <meta name="keywords" content="HTML,CSS,PHP,Full-Stack,Software,App,JavaScript,Engineer,Developer,Mobile">
+  <meta name="description" content="Computer Engineer, Software Developer, Full Stack Web Developer, Software Analyst, App Development">
+  <meta name="google-site-verification" content="JOii6fJV7s7NL0_OOAKQW023EqmueCWd73XcUvDCeUU" />
+  <META NAME="geo.position" CONTENT="41.874664; 12.523595">
+  <META NAME="geo.placename" CONTENT="Italy">
+  <META NAME="geo.region" CONTENT="ita">
+  <link rel="alternate" hreflang="en" href="https://www.valeriolibera.it/">
+  <link rel="alternate" hreflang="it" href="https://www.valeriolibera.it/it/">
+  <link rel="alternate" hreflang="x-default" href="https://www.valeriolibera.it/">
+  <link rel="icon" type="image/svg+xml" href='/assets/images/favicon.svg'>
+  <link rel="shortcut icon" type="image/png" href='/assets/images/icon.png'>
+  <meta name="og:title" property="og:title" content="Valerio Libera - Software Engineer">
+  <meta property="og:image" content="/assets/images/logo-white.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- javascript includes -->
+  <script src='/assets/js/counter.js'></script>
+  <script src='/assets/js/corruption.js'></script>
+  <script src='/assets/js/site.js'></script>
+    <!-- css includes -->
+  <link rel="stylesheet" href='/css/main.css'>
+
+</head>
+
+
+
+  <body class="home-body">
+    <a class="skip-link" href="#main-home">Skip to content</a>
+    <div class="responsive-text">
+    
+
+    </div>
+    <div id="particles-js">
+      <script src='/assets/js/particles.js'></script>
+
+      <script>
+        function initParticles(chaos){
+          chaos =  1 + chaos*4
+          var chaosSpeed =  chaos*2
+          // Reduced motion: draw a still field, unless CHAOS was chosen explicitly.
+          var still = corrupt_reducedMotion() && corrupt_mode() !== 'chaos'
+
+          // Stop the previous instance (rAF loop + canvas). destroypJS sets
+          // pJSDom to null, so restore the array particlesJS() pushes onto.
+          if (window.pJSDom) {
+            window.pJSDom.forEach(function (dom) { dom.pJS.fn.vendors.destroypJS() })
+          }
+          window.pJSDom = []
+
+          particlesJS("particles-js", {
+            "particles": {
+              "number": {
+                "value": 18*chaos,
+                "density": {
+                  "enable": true,
+                  "value_area": 800
+                }
+              },
+              "color": {
+                "value": "#898989"
+              },
+              "shape": {
+                "type": "circle",
+                "stroke": {
+                  "width": 0,
+                  "color": "#000000"
+                },
+                "polygon": {
+                  "nb_sides": 10*(chaos)
+                },
+                "image": {
+                  "src": "img/github.svg",
+                  "width": 100,
+                  "height": 100
+                }
+              },
+              "opacity": {
+                "value": 0.35,
+                "random": false,
+                "anim": {
+                  "enable": false,
+                  "speed": 1,
+                  "opacity_min": 0.1,
+                  "sync": true
+                }
+              },
+              "size": {
+                "value": 3,
+                "random": true,
+                "anim": {
+                  "enable": false,
+                  "speed": 5*(chaosSpeed),
+                  "size_min": 0.1,
+                  "sync": false
+                }
+              },
+              "line_linked": {
+                "enable": true,
+                "distance": 100*(chaos),
+                "color": "#898989",
+                // particles.js 2.0 converts the color only at the end of init(),
+                // but with move disabled it already draws lines during init():
+                // pre-set the rgb value (must match "color") to avoid a TypeError.
+                "color_rgb_line": { "r": 137, "g": 137, "b": 137 },
+                "opacity": 0.3928359549120531,
+                "width": 1
+              },
+              "move": {
+                "enable": !still,
+                "speed": (chaosSpeed),
+                "direction": "none",
+                "random": false,
+                "straight": false,
+                "out_mode": "out",
+                "bounce": false,
+                "attract": {
+                  "enable": false,
+                  "rotateX": 600,
+                  "rotateY": 1200
+                }
+              }
+            },
+            "interactivity": {
+              "detect_on": "window",
+              "events": {
+                "onhover": {
+                  "enable": !still,
+                  "mode": "repulse"
+                },
+                "onclick": {
+                  "enable": false,
+                  "mode": "push"
+                },
+                "resize": true
+              },
+              "modes": {
+                "grab": {
+                  "distance": 50,
+                  "line_linked": {
+                    "opacity": 1
+                  }
+                },
+                "bubble": {
+                  "distance": 100,
+                  "size": 40,
+                  "duration": 0.001,
+                  "opacity": 8,
+                  "speed": 0.001
+                },
+                "repulse": {
+                  "distance": 100,
+                  "duration": 0.01,
+                  "velocity": 1
+                },
+                "push": {
+                  "particles_nb": 4
+                },
+                "remove": {
+                  "particles_nb": 2
+                }
+              }
+            },
+            "retina_detect": true
+            });
+        }
+
+      </script>
+    </div>
+    <div id="main-home">
+      <div class="term-layout">
+  <img class="term-logo" src="/assets/images/logo-thin.svg" alt="Valerio Libera Logo">
+  <div class="term-boot">VALERIOLIBERA.IT // SYS_INIT_OK</div>
+
+  <h1 class="term-name" aria-label="Valerio Libera"><span class="corrupt-text">Valerio Libera</span></h1>
+  <p class="term-tagline"><span class="terminal-blink">Software & Audio Engineer</span></p>
+  <p class="term-intro">I build web platforms, native mobile apps and complex software architectures, with a pragmatic, people-first approach.</p>
+  <p class="term-links">
+    <a class="ulink" href='/assets/CV.pdf' target="_blank" rel="noopener">cv &#8599;</a>
+    <span class="term-sep">&middot;</span>
+    <a class="ulink" href="https://github.com/banorz" target="_blank" rel="noopener">github &#8599;</a>
+    <span class="term-sep">&middot;</span>
+    <a class="ulink" href="https://linkedin.com/in/valerio-libera" target="_blank" rel="noopener">linkedin &#8599;</a>
+    <span class="term-sep">&middot;</span>
+    <a class="ulink" href="mailto:contact@valeriolibera.it">email</a>
+  </p>
+
+  <nav class="term-menu" id="term-menu">
+    <a class="term-row" href="/info/" data-key="1">
+      <span class="term-tag">01</span>
+      <span class="term-label">info</span>
+      <span class="term-hint">about me</span>
+    </a>
+    <a class="term-row" href="/work/" data-key="2">
+      <span class="term-tag">02</span>
+      <span class="term-label">work</span>
+      <span class="term-hint">6 projects</span>
+    </a>
+    <a class="term-row" href="/contact/" data-key="3">
+      <span class="term-tag">03</span>
+      <span class="term-label">contact</span>
+      <span class="term-hint">get in touch</span>
+    </a>
+    <a class="term-row" href="https://www.kloakarecords.it/" target="_blank" rel="noopener" data-key="4" data-external>
+      <span class="term-tag">04</span>
+      <span class="term-label">music</span>
+      <span class="term-hint">kloaka records &#8599;</span>
+    </a>
+  </nav>
+
+  <p class="term-keys">[1-4] to navigate</p>
+</div>
+
+<script>
+  // Particles follow the glitch engine (CHAOS / AUTO / ORDER). The footer
+  // runs corrupt_checkProbability() after this script: if the probability is
+  // known synchronously the event arrives before DOMContentLoaded and the
+  // fallback below is skipped; otherwise the fallback draws a default field
+  // until the AJAX result comes in.
+  (function () {
+    var lastProbability; // undefined = particles not started yet
+    function applyParticles(p) {
+      p = Number(p) || 0;
+      if (p === lastProbability) return;
+      lastProbability = p;
+      initParticles(p);
+    }
+    window.addEventListener('corruptionchange', function (e) {
+      applyParticles(e.detail.probability);
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+      if (lastProbability === undefined) applyParticles(null);
+    });
+  })();
+
+  (function () {
+    var home = document.getElementById('main-home');
+    var rows = document.querySelectorAll('#term-menu .term-row');
+    var pending = null;
+
+    function cancelPending() {
+      if (!pending) return;
+      pending.done = true;
+      clearTimeout(pending.timer);
+      home.removeEventListener('animationend', pending.go);
+      pending = null;
+    }
+
+    function leaveTo(url) {
+      cancelPending();
+      if (corrupt_reducedMotion()) {
+        window.location.href = url;
+        return;
+      }
+      var p = { done: false, timer: null, go: null };
+      p.go = function () {
+        if (p.done) return;
+        p.done = true;
+        clearTimeout(p.timer);
+        home.removeEventListener('animationend', p.go);
+        if (pending === p) pending = null;
+        window.location.href = url;
+      };
+      pending = p;
+      home.addEventListener('animationend', p.go, { once: true });
+      home.classList.add('item-disappear');
+      p.timer = setTimeout(p.go, 600);
+    }
+
+    // Coming back via the bfcache restores the page with the fade-out class
+    // still applied (opacity 0): reset it and drop any pending navigation.
+    window.addEventListener('pagehide', cancelPending);
+    window.addEventListener('pageshow', function () {
+      cancelPending();
+      home.classList.remove('item-disappear');
+    });
+
+    rows.forEach(function (row) {
+      if (row.hasAttribute('data-external')) return;
+      row.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        leaveTo(row.href);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON' || t.isContentEditable)) return;
+      if (e.key < '1' || e.key > '4' || e.key.length !== 1) return;
+      var row = document.querySelector('#term-menu .term-row[data-key="' + e.key + '"]');
+      if (!row) return;
+      e.preventDefault();
+      if (row.hasAttribute('data-external')) {
+        window.open(row.href, '_blank', 'noopener');
+      } else {
+        row.focus();
+        leaveTo(row.href);
+      }
+    });
+  })();
+</script>
+
+    </div>
+    <footer class="footer">
+  <div class="footer-left">
+    <span>Valerio Libera</span>
+    <span class="footer-sep">&middot;</span>
+    <span>VAT 15188751000</span>
+    <span class="footer-sep">&middot;</span>
+    <a rel="license noopener" href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
+  </div>
+  <div class="footer-right">
+    <span class="footer-theme">
+      <button type="button" class="footer-toggle" data-set-theme="light" aria-pressed="false">LIGHT</button> / <button type="button" class="footer-toggle" data-set-theme="dark" aria-pressed="false">DARK</button>
+    </span>
+    <span class="footer-sep">&middot;</span>
+    <span class="footer-lang">
+      
+        
+        <strong>ENG</strong> / <a href="/it/" data-lang="it" hreflang="it">ITA</a>
+      
+    </span>
+  </div>
+
+  <script>
+    corrupt_checkProbability();
+    corrupt_init();
+  </script>
+</footer>
+
+  </body>
+
+
+
+</html>

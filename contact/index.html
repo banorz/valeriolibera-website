@@ -1,1 +1,251 @@
-<!DOCTYPE html> <html lang="en"> <head> <title> Valerio Libera - Software Engineer </title> <meta http-equiv="Content-Type" content="text/html; charset=utf-8;"/> <meta name="keywords" content="HTML,CSS,PHP,Full-Stack,Software,App,JavaScript,Engineer,Developer,Mobile"> <meta name="description" content="Computer Engineer, Software Developer, Full Stack Web Developer, Software Analyst, App Development"> <meta name="google-site-verification" content="JOii6fJV7s7NL0_OOAKQW023EqmueCWd73XcUvDCeUU"/> <META NAME="geo.position" CONTENT="41.874664; 12.523595"> <META NAME="geo.placename" CONTENT="Italy"> <META NAME="geo.region" CONTENT="ita"> <link rel="shortcut icon" type="image/png" href='/assets/images/icon.png'> <meta name="og:title" property="og:title" content="Valerio Libera - Software Engineer"> <meta property="og:image" content="/assets/images/logo-white.png"/> <meta name="viewport" content="width=device-width, initial-scale=1"> <script src='/assets/js/modernizr-custom.js'></script> <script src='/assets/js/jquery-3.3.1.min.js'></script> <script src='/assets/js/counter.js'></script> <script src='/assets/js/corruption.js'></script> <link rel="stylesheet" href='/css/main.css'> </head> <body class="default-body "> <div class="home-header"><a class="" href="/"> <- <span class="bit-smaller corrupt-text">valeriolibera.it/contact/</span> </a></div> -------------------------- <div class="main-div"> <h2>pages.contact</h2> <div> <script>function send(){var e=document.getElementById("name").value,n=document.getElementById("tel").value,t=document.getElementById("mail").value,o=document.getElementById("body").value,d="INFO - "+t,l=encodeURIComponent(o+"\n\n"+e+"\n"+n+"\n"+t);window.open("mailto:info@valeriolibera.it?subject="+d+"&body="+l)}</script> <br> <div class="terminal-blink">send me an e-mail</div> <div class="contact-form"> <input class="contact-field" id="name" placeholder="Mario Rossi" type="text"></input> <label for="name"> -- your name </label><br> <input class="contact-field" id="tel" placeholder="+39 33333333" type="tel"></input><label for="tel"> -- your number </label><br> <input class="contact-field" id="mail" placeholder="mail@mail.com" type="email"></input><label for="mail"> -- your e-mail </label><br> <textarea id="body" rows="7" placeholder="write your email"></textarea> </div> <button onclick="send()">send</button> <br><br> <div class="terminal-blink">other contacts</div> <br> <div style=""> <div class="contact"> <img class="icon-contact" src='/assets/images/ic_phone.png'></img> <a href="tel:+393456024345">+39 3456024345</a><br> </div> <div class="contact"> <img class="icon-contact" src='/assets/images/ic_mail.png'></img> <a href="mailto:mail@valeriolibera.it">mail@valeriolibera.it</a><br> </div> <div class="contact"> <img class="icon-contact" src='/assets/images/ic_location.png'></img> <a href="https://goo.gl/maps/GSq4q6aMy69rGMCh8">Via Eurialo, 8 - 00181 - Roma</a> </div> <br> <div class="social-contacts"> <span> <a href="https://facebook.com/ban23"> <img class="icon-social" src='/assets/images/facebook.png'></img> </a> <a href="https://twitter.com/banorz1"> <img class="icon-social" src='/assets/images/twitter.png'></img> </a> <a href="https://linkedin.com/in/valerio-libera"> <img class="icon-social" src='/assets/images/linkedin.png'></img> </a> <a href="https://github.com/banorz"> <img class="icon-social" src='/assets/images/github.png'></img> </a> </span> </div> <br> <div class="terminal-blink">send me a direct message</div> <input disabled placeholder="write your short message" type="text"></input> <br> <button disabled>send</button> work in progress. <br> </div> <br> <div class="contact-footer"> --- Legal address ---<br>Valerio Libera<br>Via S.Tommaso d'Aquino, 7 00136 Roma<br>VAT number - 15188751000<br> </div> </div> <footer class="footer"> <div class="footer-container"> <span> <a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img class="cc-img" alt="Licenza Creative Commons" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/80x15.png"/></a> </span> <span> eng <a href="/it/contact/">ita</a> - <a href='/'>home</a> <a href='/counter'>you</a> <a href="/contact">contact</a> </span> </div> <script>corrupt_checkProbability(),corrupt_init();</script> </footer> </body> </html>
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8;" />
+  
+  <script>
+    // Device language: the English pages (no prefix) send Italian browsers to
+    // /it/, unless the visitor explicitly picked English in the footer switch.
+    // Only emitted on English pages, so the Italian ones can never loop.
+    (function () {
+      try {
+        var pref = localStorage.getItem('vl-lang');
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        if (pref === 'it' || (!pref && /^it(?![a-z])/i.test(nav))) {
+          location.replace('/it/contact/' + location.search + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  
+  <script>
+    // Theme before first paint: saved choice, else the system preference.
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('vl-theme');
+        if (saved === 'dark' || saved === 'light') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <title> Valerio Libera - Software Engineer </title>
+  <meta name="keywords" content="HTML,CSS,PHP,Full-Stack,Software,App,JavaScript,Engineer,Developer,Mobile">
+  <meta name="description" content="Computer Engineer, Software Developer, Full Stack Web Developer, Software Analyst, App Development">
+  <meta name="google-site-verification" content="JOii6fJV7s7NL0_OOAKQW023EqmueCWd73XcUvDCeUU" />
+  <META NAME="geo.position" CONTENT="41.874664; 12.523595">
+  <META NAME="geo.placename" CONTENT="Italy">
+  <META NAME="geo.region" CONTENT="ita">
+  <link rel="alternate" hreflang="en" href="https://www.valeriolibera.it/contact/">
+  <link rel="alternate" hreflang="it" href="https://www.valeriolibera.it/it/contact/">
+  <link rel="alternate" hreflang="x-default" href="https://www.valeriolibera.it/contact/">
+  <link rel="icon" type="image/svg+xml" href='/assets/images/favicon.svg'>
+  <link rel="shortcut icon" type="image/png" href='/assets/images/icon.png'>
+  <meta name="og:title" property="og:title" content="Valerio Libera - Software Engineer">
+  <meta property="og:image" content="/assets/images/logo-white.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- javascript includes -->
+  <script src='/assets/js/counter.js'></script>
+  <script src='/assets/js/corruption.js'></script>
+  <script src='/assets/js/site.js'></script>
+    <!-- css includes -->
+  <link rel="stylesheet" href='/css/main.css'>
+
+</head>
+
+
+  <body class="default-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    
+  <!-- Persistent Command Bar on Subpages -->
+  <header class="command-bar">
+    <a href="/" class="command-logo">
+      VALERIOLIBERA.IT
+    </a>
+    <nav class="command-nav">
+      <a href="/info/" class="command-link ">
+        [ 01 // INFO ]
+      </a>
+      <a href="/work/" class="command-link ">
+        [ 02 // WORK ]
+      </a>
+      <a href="/contact/" class="command-link active">
+        [ 03 // CONTACT ]
+      </a>
+      <a href="https://www.kloakarecords.it/" target="_blank" class="command-link">
+        [ 04 // MUSIC ]
+      </a>
+    </nav>
+  </header>
+
+
+
+    <div class="main-div" id="main-content">
+        <h2>pages.contact</h2>
+        <script>
+  function send(){
+    var yourname = document.getElementById("name").value;
+    var yournum = document.getElementById("tel").value;
+    var yourmail = document.getElementById("mail").value;
+    var yourmessage = document.getElementById("body").value;
+    var subject = "INFO - " + yourmail;
+    var body = encodeURIComponent(yourmessage + "\n\n" + yourname + "\n" + yournum + "\n" + yourmail);
+    window.open('mailto:contact@valeriolibera.it?subject=' + subject + '&body=' + body);
+  }
+</script>
+
+<div class="contact-layout">
+  <!-- Left Side: Styled Tech Form -->
+  <div class="contact-form-box">
+    <h3 style="font-size: 1.1em; margin-bottom: 20px;">[ SEND_MESSAGE ]</h3>
+    
+    <div class="form-group">
+      <label for="name">-- your name</label>
+      <input class="contact-field" id="name" placeholder="Mario Rossi" type="text">
+    </div>
+    
+    <div class="form-group">
+      <label for="tel">-- your number</label>
+      <input class="contact-field" id="tel" placeholder="+39 33333333" type="tel">
+    </div>
+    
+    <div class="form-group">
+      <label for="mail">-- your e-mail</label>
+      <input class="contact-field" id="mail" placeholder="mail@mail.com" type="email">
+    </div>
+    
+    <div class="form-group">
+      <label for="body">message</label>
+      <textarea id="body" rows="6" placeholder="write your email"></textarea>
+    </div>
+    
+    <button class="contact-btn" onclick="send()">send</button>
+    <p class="form-hint">Opens your mail app with the message filled in.</p>
+  </div>
+
+  <!-- Right Side: Details & Coordinates -->
+  <div class="contact-details">
+    <div class="info-box" style="margin-bottom: 0;">
+      <h3 style="font-size: 1.1em; margin-bottom: 20px;">[ COORDINATES ]</h3>
+      
+      <div class="contact-rows">
+        <div class="contact-item">
+          <span class="contact-key">tel</span>
+          <a href="tel:+393515409359">+39 3515409359</a>
+          <button type="button" class="copy-btn" data-copy="+393515409359">[ copy ]</button>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-key">mail</span>
+          <a href="mailto:contact@valeriolibera.it">contact@valeriolibera.it</a>
+          <button type="button" class="copy-btn" data-copy="contact@valeriolibera.it">[ copy ]</button>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-key">loc</span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=00141+Roma" target="_blank" rel="noopener">00141 - Roma</a>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--border-muted); margin-top: 25px; padding-top: 20px;">
+        <span style="font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); display: block; margin-bottom: 12px;">
+          - network.presence
+        </span>
+        <div class="social-links">
+          <a class="ulink" href="https://github.com/banorz" target="_blank" rel="noopener">github &#8599;</a>
+          <a class="ulink" href="https://linkedin.com/in/valerio-libera" target="_blank" rel="noopener">linkedin &#8599;</a>
+          <a class="ulink" href="https://twitter.com/banorz1" target="_blank" rel="noopener">twitter &#8599;</a>
+          <a class="ulink" href="https://facebook.com/ban23" target="_blank" rel="noopener">facebook &#8599;</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="contact-footer" style="padding-left: 10px; line-height: 1.6; color: var(--text-secondary);">
+      --- Legal address ---<br>Valerio Libera<br>Via Val Santerno 26 00141 Roma<br>VAT number - 15188751000<br>
+    </div>
+  </div>
+</div>
+
+<script>
+  // [ copy ] buttons next to phone and e-mail.
+  (function () {
+    var copiedLabel = '[ copied ]';
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(function () {
+          if (!fallbackCopy(text)) throw new Error('copy failed');
+        });
+      }
+      return fallbackCopy(text) ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+    }
+
+    var buttons = document.querySelectorAll('.copy-btn');
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var label = btn.textContent;
+      var timer = null;
+      btn.addEventListener('click', function () {
+        copyText(btn.getAttribute('data-copy')).then(function () {
+          btn.textContent = copiedLabel;
+          clearTimeout(timer);
+          timer = setTimeout(function () { btn.textContent = label; }, 1500);
+        }, function () {});
+      });
+    });
+  })();
+</script>
+
+    </div>
+
+    <footer class="footer">
+  <div class="footer-left">
+    <span>Valerio Libera</span>
+    <span class="footer-sep">&middot;</span>
+    <span>VAT 15188751000</span>
+    <span class="footer-sep">&middot;</span>
+    <a rel="license noopener" href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
+  </div>
+  <div class="footer-right">
+    <span class="footer-theme">
+      <button type="button" class="footer-toggle" data-set-theme="light" aria-pressed="false">LIGHT</button> / <button type="button" class="footer-toggle" data-set-theme="dark" aria-pressed="false">DARK</button>
+    </span>
+    <span class="footer-sep">&middot;</span>
+    <span class="footer-lang">
+      
+        
+        <strong>ENG</strong> / <a href="/it/contact/" data-lang="it" hreflang="it">ITA</a>
+      
+    </span>
+  </div>
+
+  <script>
+    corrupt_checkProbability();
+    corrupt_init();
+  </script>
+</footer>
+
+
+  </body>
+
+</html>

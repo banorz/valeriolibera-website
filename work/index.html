@@ -1,1 +1,264 @@
-<!DOCTYPE html> <html lang="en"> <head> <title> Valerio Libera - Software Engineer </title> <meta http-equiv="Content-Type" content="text/html; charset=utf-8;"/> <meta name="keywords" content="HTML,CSS,PHP,Full-Stack,Software,App,JavaScript,Engineer,Developer,Mobile"> <meta name="description" content="Computer Engineer, Software Developer, Full Stack Web Developer, Software Analyst, App Development"> <meta name="google-site-verification" content="JOii6fJV7s7NL0_OOAKQW023EqmueCWd73XcUvDCeUU"/> <META NAME="geo.position" CONTENT="41.874664; 12.523595"> <META NAME="geo.placename" CONTENT="Italy"> <META NAME="geo.region" CONTENT="ita"> <link rel="shortcut icon" type="image/png" href='/assets/images/icon.png'> <meta name="og:title" property="og:title" content="Valerio Libera - Software Engineer"> <meta property="og:image" content="/assets/images/logo-white.png"/> <meta name="viewport" content="width=device-width, initial-scale=1"> <script src='/assets/js/modernizr-custom.js'></script> <script src='/assets/js/jquery-3.3.1.min.js'></script> <script src='/assets/js/counter.js'></script> <script src='/assets/js/corruption.js'></script> <link rel="stylesheet" href='/css/main.css'> </head> <body class="default-body "> <div class="home-header"><a class="" href="/"> <- <span class="bit-smaller corrupt-text">valeriolibera.it/work/</span> </a></div> -------------------------- <div class="main-div"> <h2>pages.work</h2> <br> <h2>- topic.technologies</h2> <br> <div class="terminal-blink responsive-text"> Kotlin, ObjC, Swift, php, sql, html, C++, C#, Unity 3D, CMS, Networking, Corona, Python, LATEX, REST, KRPano, UML, iOS , JavaScript, Ajax<br><br> specialized: Java, Android SDK, Windows .NET Framework, C/Unix, Virtual Reality, Augmented Reality, Mobile Development, Web Development </div> <br> <br> <h2>- collection.works</h2> <br> <div class="center-content"> <ul class="works-ul center-content"> <li> <span style="font-weight:400">Ancient Egypt 3D</span> <a href="https://www.altair4.com/en/lavori/antico-egitto-in-3d/" target="_blank"><img src="/assets/images/works/egy.png"></img></a> <span style="font-weight:300">Developed Ancient Egypt 3D, an app for Android and Windows devices which permits to explore Altair 4 multimedia contents about Egypt. The app is developed in a native environment and is focused on multimedia interactions.<br></span> </li> <li> <span style="font-weight:400">Static Website with Jekyll</span> <a href="https://www.soulfilmproduction.it/" target="_blank"><img src="/assets/images/works/soul.png"></img></a> <span style="font-weight:300">Coded Soul Film Production website as static website using HTML/CSS/JS in Jekyll environment. Graphics and Layout were made by Daniele Moscioni.</span> </li> <li> <span style="font-weight:400">Happy Kids Games</span> <a href="https://www.facebook.com/happykidsgames/" target="_blank"><img src="/assets/images/works/kids.png"></img></a> <span style="font-weight:300">Experience as Corona SDK developer in making Educational 2D Game for Android/iOS platforms</span> </li> <li> <span style="font-weight:400">Cordova App Maintenance</span> <a href="https://www.meeter.it/melapp/" target="_blank"><img src="/assets/images/works/cordo.png"></img></a> <span style="font-weight:300">Maintenance and development of new features for some apps made by StepApp. The apps were realized using Cordova Framework for a client in the medical field.</span> </li> <li> <span style="font-weight:400">KRPano virtual tour developer</span> <a href="http://www.unesco.modena.it/visita-virtuale-duomo/krpano/panomodena.html" target="_blank"><img src="/assets/images/works/pano.png"></img></a> <span style="font-weight:300">Developed virtual tour of Duomo di Modena for Altair4 using KRPano Framework</span> </li> <li> <span style="font-weight:400">Full Stack Web Developer and Mobile Lead Developer</span> <a href="https://www.melarossa.it/" target="_blank"><img src="/assets/images/works/mela.png"></img></a> <span style="font-weight:300">Maintenance and development of new features for Wordpress Plugins and native Apps for a big online diet company.</span> </li> </ul> </div> more in the <a href='/assets/CV.pdf'>CV</a> <br><br> <br> <br> <br> </div> <footer class="footer"> <div class="footer-container"> <span> <a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img class="cc-img" alt="Licenza Creative Commons" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/80x15.png"/></a> </span> <span> eng <a href="/it/work/">ita</a> - <a href='/'>home</a> <a href='/counter'>you</a> <a href="/contact">contact</a> </span> </div> <script>corrupt_checkProbability(),corrupt_init();</script> </footer> </body> </html>
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8;" />
+  
+  <script>
+    // Device language: the English pages (no prefix) send Italian browsers to
+    // /it/, unless the visitor explicitly picked English in the footer switch.
+    // Only emitted on English pages, so the Italian ones can never loop.
+    (function () {
+      try {
+        var pref = localStorage.getItem('vl-lang');
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        if (pref === 'it' || (!pref && /^it(?![a-z])/i.test(nav))) {
+          location.replace('/it/work/' + location.search + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  
+  <script>
+    // Theme before first paint: saved choice, else the system preference.
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('vl-theme');
+        if (saved === 'dark' || saved === 'light') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <title> Valerio Libera - Software Engineer </title>
+  <meta name="keywords" content="HTML,CSS,PHP,Full-Stack,Software,App,JavaScript,Engineer,Developer,Mobile">
+  <meta name="description" content="Computer Engineer, Software Developer, Full Stack Web Developer, Software Analyst, App Development">
+  <meta name="google-site-verification" content="JOii6fJV7s7NL0_OOAKQW023EqmueCWd73XcUvDCeUU" />
+  <META NAME="geo.position" CONTENT="41.874664; 12.523595">
+  <META NAME="geo.placename" CONTENT="Italy">
+  <META NAME="geo.region" CONTENT="ita">
+  <link rel="alternate" hreflang="en" href="https://www.valeriolibera.it/work/">
+  <link rel="alternate" hreflang="it" href="https://www.valeriolibera.it/it/work/">
+  <link rel="alternate" hreflang="x-default" href="https://www.valeriolibera.it/work/">
+  <link rel="icon" type="image/svg+xml" href='/assets/images/favicon.svg'>
+  <link rel="shortcut icon" type="image/png" href='/assets/images/icon.png'>
+  <meta name="og:title" property="og:title" content="Valerio Libera - Software Engineer">
+  <meta property="og:image" content="/assets/images/logo-white.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- javascript includes -->
+  <script src='/assets/js/counter.js'></script>
+  <script src='/assets/js/corruption.js'></script>
+  <script src='/assets/js/site.js'></script>
+    <!-- css includes -->
+  <link rel="stylesheet" href='/css/main.css'>
+
+</head>
+
+
+  <body class="default-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    
+  <!-- Persistent Command Bar on Subpages -->
+  <header class="command-bar">
+    <a href="/" class="command-logo">
+      VALERIOLIBERA.IT
+    </a>
+    <nav class="command-nav">
+      <a href="/info/" class="command-link ">
+        [ 01 // INFO ]
+      </a>
+      <a href="/work/" class="command-link active">
+        [ 02 // WORK ]
+      </a>
+      <a href="/contact/" class="command-link ">
+        [ 03 // CONTACT ]
+      </a>
+      <a href="https://www.kloakarecords.it/" target="_blank" class="command-link">
+        [ 04 // MUSIC ]
+      </a>
+    </nav>
+  </header>
+
+
+
+    <div class="main-div" id="main-content">
+        <h2>pages.work</h2>
+        <!-- Technologies Stack Section -->
+<div class="tech-section">
+  <h3 style="font-size: 1.1em; margin-bottom: 5px;">- topic.technologies</h3>
+  <div class="tech-grid">
+    <span class="tech-tag specialized">Java</span>
+    <span class="tech-tag specialized">Android SDK</span>
+    <span class="tech-tag specialized">Windows .NET</span>
+    <span class="tech-tag specialized">C/Unix</span>
+    <span class="tech-tag specialized">Virtual Reality</span>
+    <span class="tech-tag specialized">Augmented Reality</span>
+    <span class="tech-tag specialized">Mobile Development</span>
+    <span class="tech-tag specialized">Web Development</span>
+    
+    <span class="tech-tag">Kotlin</span>
+    <span class="tech-tag">ObjC</span>
+    <span class="tech-tag">Swift</span>
+    <span class="tech-tag">PHP</span>
+    <span class="tech-tag">SQL</span>
+    <span class="tech-tag">HTML/CSS</span>
+    <span class="tech-tag">C++</span>
+    <span class="tech-tag">C#</span>
+    <span class="tech-tag">Unity 3D</span>
+    <span class="tech-tag">CMS</span>
+    <span class="tech-tag">Networking</span>
+    <span class="tech-tag">Corona SDK</span>
+    <span class="tech-tag">Python</span>
+    <span class="tech-tag">LaTeX</span>
+    <span class="tech-tag">REST APIs</span>
+    <span class="tech-tag">KRPano</span>
+    <span class="tech-tag">UML</span>
+    <span class="tech-tag">iOS</span>
+    <span class="tech-tag">JavaScript</span>
+    <span class="tech-tag">Ajax</span>
+  </div>
+</div>
+
+<!-- Portfolio Grid Section -->
+<div style="margin-bottom: 40px;">
+  <h3 style="font-size: 1.1em; margin-bottom: 10px;">- collection.works</h3>
+  <div class="works-grid">
+  
+  
+    
+    <div class="work-card">
+      <div class="work-title">Ancient Egypt 3D</div>
+      
+      <div class="work-image-wrapper">
+        <a href="https://www.altair4.com/en/lavori/antico-egitto-in-3d/" target="_blank">
+          <img src="/assets/images/works/egy.png" alt="Ancient Egypt 3D">
+        </a>
+      </div>
+      
+      <div class="work-desc">
+        Developed Ancient Egypt 3D, an app for Android and Windows devices which permits to explore Altair 4 multimedia contents about Egypt. The app is developed in a native environment and is focused on multimedia interactions.<br>
+      </div>
+    </div>
+  
+    
+    <div class="work-card">
+      <div class="work-title">Static Website with Jekyll</div>
+      
+      <div class="work-image-wrapper">
+        <a href="https://www.soulfilmproduction.it/" target="_blank">
+          <img src="/assets/images/works/soul.png" alt="Static Website with Jekyll">
+        </a>
+      </div>
+      
+      <div class="work-desc">
+        Coded Soul Film Production website as static website using HTML/CSS/JS in Jekyll environment. Graphics and Layout were made by Daniele Moscioni.
+      </div>
+    </div>
+  
+    
+    <div class="work-card">
+      <div class="work-title">Happy Kids Games</div>
+      
+      <div class="work-image-wrapper">
+        <a href="https://www.facebook.com/happykidsgames/" target="_blank">
+          <img src="/assets/images/works/kids.png" alt="Happy Kids Games">
+        </a>
+      </div>
+      
+      <div class="work-desc">
+        Experience as Corona SDK developer in making Educational 2D Game for Android/iOS platforms
+      </div>
+    </div>
+  
+    
+    <div class="work-card">
+      <div class="work-title">Cordova App Maintenance</div>
+      
+      <div class="work-image-wrapper">
+        <a href="https://www.meeter.it/melapp/" target="_blank">
+          <img src="/assets/images/works/cordo.png" alt="Cordova App Maintenance">
+        </a>
+      </div>
+      
+      <div class="work-desc">
+        Maintenance and development of new features for some apps made by StepApp. The apps were realized using Cordova Framework for a client in the medical field.
+      </div>
+    </div>
+  
+    
+    <div class="work-card">
+      <div class="work-title">KRPano virtual tour developer</div>
+      
+      <div class="work-image-wrapper">
+        <a href="http://www.unesco.modena.it/visita-virtuale-duomo/krpano/panomodena.html" target="_blank">
+          <img src="/assets/images/works/pano.png" alt="KRPano virtual tour developer">
+        </a>
+      </div>
+      
+      <div class="work-desc">
+        Developed virtual tour of Duomo di Modena for Altair4 using KRPano Framework
+      </div>
+    </div>
+  
+    
+    <div class="work-card">
+      <div class="work-title">Full Stack Web Developer and Mobile Lead Developer</div>
+      
+      <div class="work-image-wrapper">
+        <a href="https://www.melarossa.it/" target="_blank">
+          <img src="/assets/images/works/mela.png" alt="Full Stack Web Developer and Mobile Lead Developer">
+        </a>
+      </div>
+      
+      <div class="work-desc">
+        Maintenance and development of new features for Wordpress Plugins and native Apps for a big online diet company.
+      </div>
+    </div>
+  
+</div>
+
+</div>
+
+<div class="terminal-blink" style="font-size: 0.9em; color: var(--text-secondary);">
+  more in the <a href='/assets/CV.pdf' target="_blank" style="text-decoration: underline; font-weight: 500;">CV</a>
+</div>
+
+    </div>
+
+    <footer class="footer">
+  <div class="footer-left">
+    <span>Valerio Libera</span>
+    <span class="footer-sep">&middot;</span>
+    <span>VAT 15188751000</span>
+    <span class="footer-sep">&middot;</span>
+    <a rel="license noopener" href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
+  </div>
+  <div class="footer-right">
+    <span class="footer-theme">
+      <button type="button" class="footer-toggle" data-set-theme="light" aria-pressed="false">LIGHT</button> / <button type="button" class="footer-toggle" data-set-theme="dark" aria-pressed="false">DARK</button>
+    </span>
+    <span class="footer-sep">&middot;</span>
+    <span class="footer-lang">
+      
+        
+        <strong>ENG</strong> / <a href="/it/work/" data-lang="it" hreflang="it">ITA</a>
+      
+    </span>
+  </div>
+
+  <script>
+    corrupt_checkProbability();
+    corrupt_init();
+  </script>
+</footer>
+
+
+  </body>
+
+</html>
