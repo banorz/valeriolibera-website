@@ -13,6 +13,14 @@ const MAX_BODY_BYTES = 20 * 1024;
 const CHANNEL_TIMEOUT_MS = 8000;
 const ARCHIVE_TIMEOUT_MS = 3000;
 
+// A person needs longer than this to fill in the form.
+const MIN_ELAPSED_MS = 2500;
+
+// Accepted messages, counted on the archive. Overridable in wrangler.toml.
+const DEFAULT_LIMITS = { LIMIT_IP_DAY: 5, LIMIT_HOUR: 10, LIMIT_DAY: 30 };
+const HOUR_MS = 3600 * 1000;
+const DAY_MS = 24 * HOUR_MS;
+
 // The Bot API accepts 4096 characters per message; longer texts are sent in
 // several parts. Counting UTF-16 units is the strictest reading of the limit,
 // and the margin leaves room for the "(2/3)" marker.
@@ -176,7 +184,11 @@ export function validate(input) {
   const lang = input.lang || 'it';
   if (lang !== 'it' && lang !== 'en') return { field: 'lang' };
 
-  return { data: { type: input.type, name, email, phone, message, details, lang } };
+  // Missing in pages cached before the field existed.
+  const elapsed = input.elapsed ?? null;
+  if (elapsed !== null && !(Number.isFinite(elapsed) && elapsed >= 0)) return { field: 'elapsed' };
+
+  return { data: { type: input.type, name, email, phone, message, details, lang, elapsed } };
 }
 
 // ---- Outgoing messages -----------------------------------------------------
@@ -216,16 +228,12 @@ export function buildPreviewText(data, link) {
   return `${withMessage(data, preview)}\n\nMessaggio completo: ${link}`;
 }
 
-// No parse_mode: Telegram shows the text as is, user input cannot format it.
 // Archived: one message with preview and link (it always fits in one part).
-// Not archived: the whole text, one payload per part, to be sent in order.
-export function buildTelegramPayloads(data, chatId, link) {
+// Not archived: the whole text, in parts to be sent in order.
+function telegramTexts(data, link) {
   const text = link ? buildPreviewText(data, link) : buildText(data);
-  return splitText(text, TELEGRAM_PART).map((chunk, i, all) => ({
-    chat_id: chatId,
-    text: i === 0 ? chunk : `(${i + 1}/${all.length})\n${chunk}`,
-    link_preview_options: { is_disabled: true }
-  }));
+  return splitText(text, TELEGRAM_PART)
+    .map((chunk, i, all) => (i === 0 ? chunk : `(${i + 1}/${all.length})\n${chunk}`));
 }
 
 export function buildBrevoPayload(data, from, to, link) {
@@ -240,20 +248,32 @@ export function buildBrevoPayload(data, from, to, link) {
 
 // ---- Channels --------------------------------------------------------------
 
+function telegramAccess(env) {
+  const token = String(env.TELEGRAM_BOT_TOKEN ?? '').trim();
+  const chatId = String(env.TELEGRAM_CHAT_ID ?? '').trim();
+  return token && chatId ? { token, chatId } : null;
+}
+
+function telegramChannel({ token, chatId }, texts) {
+  return {
+    name: 'telegram',
+    url: `https://api.telegram.org/bot${token}/sendMessage`,
+    headers: {},
+    // No parse_mode: Telegram shows the text as is, user input cannot format it.
+    payloads: texts.map((text) => ({
+      chat_id: chatId,
+      text,
+      link_preview_options: { is_disabled: true }
+    }))
+  };
+}
+
 function configuredChannels(env, data, link) {
   const get = (key) => String(env[key] ?? '').trim();
   const channels = [];
 
-  const token = get('TELEGRAM_BOT_TOKEN');
-  const chatId = get('TELEGRAM_CHAT_ID');
-  if (token && chatId) {
-    channels.push({
-      name: 'telegram',
-      url: `https://api.telegram.org/bot${token}/sendMessage`,
-      headers: {},
-      payloads: buildTelegramPayloads(data, chatId, link)
-    });
-  }
+  const telegram = telegramAccess(env);
+  if (telegram) channels.push(telegramChannel(telegram, telegramTexts(data, link)));
 
   const apiKey = get('BREVO_API_KEY');
   const from = get('MAIL_FROM');
@@ -308,7 +328,7 @@ export function newToken() {
 // Runs a database operation. Resolves to { value } or, on error or timeout, to
 // null: the archive must never make a request fail. The error is not logged,
 // it could contain personal data.
-async function withArchive(operation) {
+async function withArchive(operation, failure = 'archive failed') {
   let timer;
   try {
     const timeout = new Promise((_, reject) => {
@@ -316,7 +336,7 @@ async function withArchive(operation) {
     });
     return { value: await Promise.race([operation(), timeout]) };
   } catch {
-    console.error('archive failed');
+    console.error(failure);
     return null;
   } finally {
     clearTimeout(timer);
@@ -324,11 +344,11 @@ async function withArchive(operation) {
 }
 
 // Stores the request as not yet notified. Resolves to its token, or null.
-async function archive(db, data) {
+async function archive(db, data, ipHash, now) {
   const token = newToken();
   const row = {
     token,
-    created_at: new Date().toISOString(),
+    created_at: now.toISOString(),
     type: data.type,
     lang: data.lang,
     name: data.name,
@@ -336,7 +356,8 @@ async function archive(db, data) {
     phone: data.phone,
     details: JSON.stringify(Object.fromEntries(data.details)),
     message: data.message,
-    notified: 0
+    notified: 0,
+    ip_hash: ipHash
   };
   const columns = Object.keys(row);
   const sql = `INSERT INTO messages (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`;
@@ -347,6 +368,81 @@ async function archive(db, data) {
 function markNotified(db, token) {
   return withArchive(async () =>
     db.prepare('UPDATE messages SET notified = 1 WHERE token = ?').bind(token).run());
+}
+
+// ---- Limits ----------------------------------------------------------------
+
+// Burst limit through a Workers Rate Limiting binding. Accepts the request if
+// the binding is missing or fails.
+async function withinBurst(limiter, ip) {
+  if (!limiter || !ip) return true;
+  try {
+    return (await limiter.limit({ key: ip })).success;
+  } catch {
+    console.error('limit check failed');
+    return true;
+  }
+}
+
+function limitsFrom(env) {
+  return Object.fromEntries(Object.entries(DEFAULT_LIMITS).map(([key, fallback]) => {
+    const text = String(env[key] ?? '').trim();
+    return [key, /^[1-9]\d{0,8}$/.test(text) ? Number(text) : fallback];
+  }));
+}
+
+// The IP itself is never stored. The date in the hash makes the same visitor
+// unrecognisable the day after.
+export async function hashIp(ip, now, salt) {
+  const text = `${ip}|${now.toISOString().slice(0, 10)}|${salt || 'valeriolibera-contact'}`;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+const before = (now, ms) => new Date(now.getTime() - ms).toISOString();
+
+// Which cap is already full: 'day', 'hour', 'ip' or null. Accepts the request
+// if the count fails. Reads only index ranges, at most a few dozen rows.
+async function reachedCap(db, limits, ipHash, now) {
+  const counted = await withArchive(async () => db.prepare(
+    'SELECT COUNT(*) AS day, TOTAL(created_at > ?) AS hour,' +
+    ' (SELECT COUNT(*) FROM messages WHERE ip_hash = ?) AS ip' +
+    ' FROM messages WHERE created_at > ?'
+  ).bind(before(now, HOUR_MS), ipHash, before(now, DAY_MS)).first(), 'limit check failed');
+  if (!counted) return null;
+  const { day, hour, ip } = counted.value;
+  if (day >= limits.LIMIT_DAY) return 'day';
+  if (hour >= limits.LIMIT_HOUR) return 'hour';
+  if (ip >= limits.LIMIT_IP_DAY) return 'ip';
+  return null;
+}
+
+// Tells the owner that a global cap is full, at most once per UTC day.
+async function alertOwner(env, cap, limits, now) {
+  const telegram = telegramAccess(env);
+  if (!telegram) return;
+  const [max, windowMs, period] = cap === 'day'
+    ? [limits.LIMIT_DAY, DAY_MS, 'in 24 ore']
+    : [limits.LIMIT_HOUR, HOUR_MS, "in un'ora"];
+
+  const claimed = await withArchive(async () => {
+    const { meta } = await env.DB.prepare('INSERT OR IGNORE INTO limit_alerts (day, created_at) VALUES (?, ?)')
+      .bind(now.toISOString().slice(0, 10), now.toISOString()).run();
+    if (!(meta.changes > 0)) return null;
+    // A place becomes free when the max-th newest message leaves the window.
+    return env.DB.prepare('SELECT created_at FROM messages ORDER BY created_at DESC LIMIT 1 OFFSET ?')
+      .bind(max - 1).first();
+  }, 'limit alert failed');
+  if (!claimed?.value) return;
+
+  const until = new Date(Date.parse(claimed.value.created_at) + windowMs).toLocaleString('it-IT', {
+    dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Rome'
+  });
+  await send(telegramChannel(telegram, [
+    `Limite di messaggi raggiunto sul modulo contatti: ${max} ${period}, ` +
+    `le richieste oltre il limite vengono rifiutate fino a: ${until}. ` +
+    'Per oggi non riceverai altri avvisi come questo.'
+  ]));
 }
 
 // ---- Reading page ----------------------------------------------------------
@@ -430,6 +526,9 @@ async function readMessage(request, env, token) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return plain(405, 'Method not allowed\n', { allow: 'GET, HEAD' });
   }
+  if (!await withinBurst(env.READ_LIMIT, clientIp(request))) {
+    return plain(429, 'Too many requests\n', { 'retry-after': '60' });
+  }
   if (!env.DB || !/^[0-9a-f]{32}$/.test(token)) return notFound();
 
   const found = await withArchive(async () =>
@@ -444,6 +543,11 @@ async function readMessage(request, env, token) {
 }
 
 // ---- HTTP ------------------------------------------------------------------
+
+// Set by Cloudflare on every request; missing only in local tests.
+function clientIp(request) {
+  return request.headers.get('cf-connecting-ip') ?? '';
+}
 
 export function isAllowedOrigin(origin, env) {
   const extra = String(env.ALLOWED_ORIGINS ?? '')
@@ -474,7 +578,7 @@ async function readBody(request, max) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     if (pathname.startsWith(READ_PREFIX)) {
       return readMessage(request, env, pathname.slice(READ_PREFIX.length));
@@ -513,6 +617,11 @@ export default {
     const body = await readBody(request, MAX_BODY_BYTES);
     if (body === null) return fail(413, 'too_large');
 
+    const ip = clientIp(request);
+    if (!await withinBurst(env.RATE_LIMIT, ip)) {
+      return fail(429, 'rate_limited', { 'retry-after': '60' });
+    }
+
     let input;
     try {
       input = JSON.parse(body);
@@ -527,8 +636,26 @@ export default {
     const { data, field } = validate(input);
     if (field) return json(400, { ok: false, error: 'invalid', field });
 
-    // Archived first: if the notifications fail, the request is not lost.
-    const token = env.DB ? await archive(env.DB, data) : null;
+    // Sent too quickly for a person: same treatment as the honeypot.
+    if (data.elapsed !== null && data.elapsed < MIN_ELAPSED_MS) return json(200, { ok: true });
+
+    let token = null;
+    if (env.DB) {
+      const now = new Date();
+      const limits = limitsFrom(env);
+      const ipHash = ip ? await hashIp(ip, now, env.IP_HASH_SALT) : null;
+      const cap = await reachedCap(env.DB, limits, ipHash, now);
+      if (cap) {
+        // In the background: the alert never delays or fails the response.
+        if (cap !== 'ip') {
+          const alert = alertOwner(env, cap, limits, now);
+          ctx?.waitUntil?.(alert);
+        }
+        return fail(429, 'rate_limited');
+      }
+      // Archived first: if the notifications fail, the request is not lost.
+      token = await archive(env.DB, data, ipHash, now);
+    }
     const base = String(env.PUBLIC_BASE_URL || DEFAULT_BASE_URL).trim().replace(/\/+$/, '');
     const link = token && `${base}${READ_PREFIX}${token}`;
 

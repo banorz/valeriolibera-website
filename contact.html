@@ -116,7 +116,7 @@ permalink: /contact/
       </div>
 
       <button type="submit" class="contact-btn">{% t contact.send %}</button>
-      <p class="form-status" role="status" aria-live="polite" data-sent="{% t contact.sent %}" data-failed="{% t contact.failed %}"></p>
+      <p class="form-status" role="status" aria-live="polite" data-sent="{% t contact.sent %}" data-failed="{% t contact.failed %}" data-limited="{% t contact.limited %}"></p>
       {% if contact_endpoint == "" %}<p class="form-hint" id="cf-hint">{% t contact.form_hint %}</p>{% endif %}
     </form>
   </div>

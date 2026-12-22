@@ -2,13 +2,16 @@ import { afterEach, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { DatabaseSync } from 'node:sqlite';
+import vm from 'node:vm';
 import { createFakeDb } from '../fake-db.mjs';
-import worker, { DETAILS, TYPES, buildPage, escapeHtml, splitText } from '../src/index.js';
+import worker, { DETAILS, TYPES, buildPage, escapeHtml, hashIp, splitText } from '../src/index.js';
 
 const ROOT = new URL('../../../', import.meta.url);
 const { buildPayload } = createRequire(import.meta.url)('../../../assets/js/contact.js');
 
 const TOKEN = '123456:FAKE-token';
+const IP = '203.0.113.7';
 const SITE = 'https://www.valeriolibera.it';
 const TELEGRAM = { TELEGRAM_BOT_TOKEN: TOKEN, TELEGRAM_CHAT_ID: '42' };
 const BREVO = { BREVO_API_KEY: 'fake-key', MAIL_FROM: 'site@example.com', MAIL_TO: 'owner@example.com' };
@@ -44,12 +47,15 @@ afterEach(() => {
 
 // Every response goes through here, so these checks hold for all the tests.
 async function call(init, env = BOTH) {
-  const res = await worker.fetch(new Request(`${SITE}/api/contact`, init), env, {});
+  const background = [];
+  const ctx = { waitUntil: (promise) => background.push(promise) };
+  const res = await worker.fetch(new Request(`${SITE}/api/contact`, init), env, ctx);
+  await Promise.all(background);
   const text = await res.text();
   assert.ok(!text.includes(TOKEN) && !text.includes(BREVO.BREVO_API_KEY), 'secret in response');
   assert.equal(res.headers.get('cache-control'), 'no-store');
   for (const line of logs) {
-    for (const secret of [TOKEN, BREVO.BREVO_API_KEY, VALID.name, VALID.email]) {
+    for (const secret of [IP, TOKEN, BREVO.BREVO_API_KEY, VALID.name, VALID.email]) {
       assert.ok(!line.includes(secret), 'private data in logs');
     }
   }
@@ -141,7 +147,8 @@ const INVALID = [
   ['message', undefined], ['message', ' \n '], ['message', 'x'.repeat(5001)],
   ['details', 'x'], ['details', ['x']], ['details', { 'Bad-Key': 'x' }], ['details', { ['k'.repeat(31)]: 'x' }],
   ['details', { stage: 1 }], ['details', { company: 'x'.repeat(201) }], ['details', many(11)],
-  ['lang', 'fr']
+  ['lang', 'fr'],
+  ['elapsed', '3000'], ['elapsed', -1], ['elapsed', {}]
 ];
 
 for (const [field, value] of INVALID) {
@@ -368,8 +375,8 @@ test('archive: stored before notifying, then marked as notified', async () => {
   const { env, queries, rows } = withDb();
   assert.equal((await post(VALID, { env })).status, 200);
 
-  assert.deepEqual(queries.map((q) => [q.sql.split(' ')[0], q.sentBefore]), [['INSERT', 0], ['UPDATE', 1]]);
-  assert.equal(queries[0].values.at(-1), 0); // notified
+  assert.deepEqual(queries.map((q) => [q.sql.split(' ')[0], q.sentBefore]), [['SELECT', 0], ['INSERT', 0], ['UPDATE', 1]]);
+  assert.equal(queries[1].values.at(-2), 0); // notified
   for (const { sql } of queries) {
     for (const value of [VALID.name, VALID.email, VALID.phone, VALID.message, 'project', 'idea']) {
       assert.ok(!sql.includes(value));
@@ -409,20 +416,21 @@ test('archive: honeypot and invalid requests are not stored', async () => {
 });
 
 test('archive: a failing insert falls back to the full split text', async () => {
-  const { env, queries } = withDb(TELEGRAM, () => { throw new Error(`boom ${VALID.email}`); });
+  const { env, queries } = withDb(TELEGRAM, (sql) => { if (sql.startsWith('INSERT')) throw new Error(`boom ${VALID.email}`); });
   const message = 'x'.repeat(5000);
   assert.equal((await post({ ...VALID, message }, { env })).status, 200);
   assert.deepEqual(logs, ['archive failed']);
-  assert.equal(queries.length, 1);
+  assert.equal(queries.length, 2);
   assert.equal(calls.length, 2);
   assert.ok(joinParts().endsWith(message));
 });
 
 test('archive: a database that hangs does not block the request', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
-  const DB = { prepare: () => ({ bind: () => ({ run: () => { queueMicrotask(() => t.mock.timers.tick(3000)); return new Promise(() => {}); } }) }) };
+  const hang = () => { queueMicrotask(() => t.mock.timers.tick(3000)); return new Promise(() => {}); };
+  const DB = { prepare: () => ({ bind: () => ({ run: hang, first: hang }) }) };
   assert.equal((await post(VALID, { env: { ...TELEGRAM, DB } })).status, 200);
-  assert.deepEqual(logs, ['archive failed']);
+  assert.deepEqual(logs, ['limit check failed', 'archive failed']);
 });
 
 test('archive: a failing update changes nothing for the visitor', async () => {
@@ -481,7 +489,7 @@ test('preview: the largest valid request still fits in one message', async () =>
 });
 
 test('tokens differ; PUBLIC_BASE_URL sets the origin; Brevo gets full text and link', async () => {
-  const { env, rows } = withDb({ ...BOTH, PUBLIC_BASE_URL: 'http://127.0.0.1:8787/' });
+  const { env, rows } = withDb({ ...BOTH, LIMIT_HOUR: '99', PUBLIC_BASE_URL: 'http://127.0.0.1:8787/' });
   const message = 'x'.repeat(5000);
   for (let i = 0; i < 20; i++) await post({ ...VALID, message }, { env });
   const tokens = rows().map((r) => r.token);
@@ -581,6 +589,243 @@ test('other paths get 404', async () => {
   assert.equal(calls.length, 0);
 });
 
+// ---- Limits
+
+// Stub of the rate limiting binding: accepts the first max calls per key.
+function limiter(max) {
+  const counts = {};
+  return { counts, limit: async ({ key }) => ({ success: (counts[key] = (counts[key] ?? 0) + 1) <= max }) };
+}
+
+const from = (ip, env, body = VALID) => post(body, { env, headers: { 'cf-connecting-ip': ip } });
+const RATE_LIMITED = { ok: false, error: 'rate_limited' };
+const START = Date.parse('2026-12-22T10:00:00Z');
+const MINUTE = 60e3;
+
+test('burst limit: 429 before parsing and before any database access, per IP', async () => {
+  const { env, queries } = withDb({ ...TELEGRAM, RATE_LIMIT: limiter(1) });
+  assert.equal((await from(IP, env)).status, 200);
+  queries.length = 0;
+  calls = [];
+  for (const body of [VALID, '{oops']) {
+    const r = await from(IP, env, body);
+    assert.equal(r.status, 429);
+    assert.deepEqual(r.body, RATE_LIMITED);
+    assert.equal(r.headers.get('retry-after'), '60');
+    assert.equal(r.headers.get('access-control-allow-origin'), SITE);
+  }
+  assert.equal(queries.length + calls.length, 0);
+  assert.equal((await from('198.51.100.1', env)).status, 200);
+});
+
+test('burst limit: a failing binding lets the request through', async () => {
+  const RATE_LIMIT = { limit: async () => { throw new Error('boom'); } };
+  assert.equal((await from(IP, { ...TELEGRAM, RATE_LIMIT })).status, 200);
+  assert.deepEqual(logs, ['limit check failed']);
+});
+
+test('burst limit on the reading page', async () => {
+  const { env, queries } = withDb({ ...TELEGRAM, READ_LIMIT: limiter(2) });
+  const get = () => page(`/api/contact/m/${'0'.repeat(32)}`, env, { headers: { 'cf-connecting-ip': IP } });
+  assert.equal((await get()).status, 404);
+  assert.equal((await get()).status, 404);
+  const r = await get();
+  assert.equal(r.status, 429);
+  assert.match(r.headers.get('content-type'), /^text\/plain/);
+  assert.equal(queries.length, 2);
+});
+
+test('elapsed: too fast is dropped like the honeypot, otherwise accepted', async () => {
+  const { env, rows } = withDb();
+  for (const elapsed of [0, 100, 2499]) {
+    const r = await post({ ...VALID, elapsed }, { env });
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.body, { ok: true });
+  }
+  assert.equal(calls.length + rows().length, 0);
+  for (const elapsed of [2500, 3000, undefined, null]) {
+    assert.equal((await post({ ...VALID, elapsed }, { env })).status, 200);
+  }
+  assert.equal(calls.length, 4);
+  assert.equal(rows().length, 4);
+});
+
+test('per-IP cap: 5 per UTC day, no alert', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-22T23:50:00Z') });
+  const { env, rows } = withDb();
+  for (let i = 0; i < 5; i++) assert.equal((await from(IP, env)).status, 200);
+  calls = [];
+  const r = await from(IP, env);
+  assert.equal(r.status, 429);
+  assert.deepEqual(r.body, RATE_LIMITED);
+  assert.equal(calls.length, 0);
+  assert.equal(rows().length, 5);
+  assert.equal((await from('198.51.100.1', env)).status, 200);
+  t.mock.timers.tick(10 * MINUTE); // 00:00 of the next day
+  assert.equal((await from(IP, env)).status, 200);
+});
+
+test('hourly cap: 10 in a rolling hour, one alert per UTC day', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: START });
+  const { env, rows } = withDb();
+  for (let i = 0; i < 10; i++) {
+    assert.equal((await from(`198.51.100.${i}`, env)).status, 200);
+    t.mock.timers.tick(MINUTE);
+  }
+  calls = [];
+  for (let i = 0; i < 3; i++) {
+    const r = await from(IP, env);
+    assert.equal(r.status, 429);
+    assert.deepEqual(r.body, RATE_LIMITED);
+  }
+  assert.equal(rows().length, 10);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].body.chat_id, '42');
+  // first message at 10:00 UTC, so a place is free at 11:00 UTC, 12:00 in Rome
+  assert.match(calls[0].body.text, /^Limite di messaggi raggiunto sul modulo contatti: 10 in un'ora, .* fino a: 22\/12\/26, 12:00\./);
+
+  t.mock.timers.setTime(START + 60 * MINUTE - 1);
+  assert.equal((await from(IP, env)).status, 429);
+  t.mock.timers.setTime(START + 60 * MINUTE);
+  assert.equal((await from(IP, env)).status, 200);
+  assert.equal((await from(IP, env)).status, 429);
+  assert.equal(calls.length, 2); // the accepted message, no second alert
+});
+
+test('daily cap: 30 in 24 rolling hours, alert again the next UTC day', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: START });
+  const { env } = withDb();
+  for (let i = 0; i < 30; i++) {
+    assert.equal((await from(`198.51.100.${i}`, env)).status, 200);
+    t.mock.timers.tick(10 * MINUTE);
+  }
+  calls = [];
+  assert.equal((await from(IP, env)).status, 429);
+  assert.match(calls[0].body.text, /: 30 in 24 ore, .* fino a: 23\/12\/26, 11:00\./);
+  t.mock.timers.setTime(START + 24 * 60 * MINUTE - 1);
+  assert.equal((await from(IP, env)).status, 429);
+  assert.equal(calls.length, 2);
+  t.mock.timers.setTime(START + 24 * 60 * MINUTE);
+  assert.equal((await from(IP, env)).status, 200);
+});
+
+test('caps come from the environment; invalid values mean the default', async () => {
+  const count = async (LIMIT_IP_DAY) => {
+    const { env } = withDb({ ...TELEGRAM, LIMIT_IP_DAY });
+    let accepted = 0;
+    while (accepted < 9 && (await from(IP, env)).status === 200) accepted += 1;
+    return accepted;
+  };
+  assert.equal(await count('2'), 2);
+  assert.equal(await count(3), 3);
+  for (const bad of ['', '0', '-1', '2.5', 'abc', undefined]) assert.equal(await count(bad), 5);
+});
+
+test('a failing count accepts the message; a failing alert does not change the 429', async () => {
+  const count = withDb(TELEGRAM, (sql) => { if (sql.startsWith('SELECT COUNT')) throw new Error(IP); });
+  assert.equal((await from(IP, count.env)).status, 200);
+  assert.deepEqual(logs, ['limit check failed']);
+  assert.equal(count.rows().length, 1);
+
+  logs = [];
+  const alert = withDb({ ...TELEGRAM, LIMIT_HOUR: '1' }, (sql) => { if (sql.includes('limit_alerts')) throw new Error(IP); });
+  await from(IP, alert.env);
+  assert.equal((await from(IP, alert.env)).status, 429);
+  assert.deepEqual(logs, ['limit alert failed']);
+});
+
+test('the alert does not delay the response', async () => {
+  const { env } = withDb({ ...TELEGRAM, LIMIT_HOUR: '1' });
+  await from(IP, env);
+  // Also waits for the alert to start: later it would find the real fetch.
+  let started;
+  const alertSent = new Promise((resolve) => { started = resolve; });
+  globalThis.fetch = () => { started(); return new Promise(() => {}); };
+  const request = new Request(`${SITE}/api/contact`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(VALID)
+  });
+  assert.equal((await worker.fetch(request, env)).status, 429); // also without ctx
+  await alertSent;
+});
+
+test('the IP is only stored as a daily hash', async () => {
+  const { env, queries, rows } = withDb({ ...TELEGRAM, IP_HASH_SALT: 's' });
+  await from(IP, env);
+  assert.ok(!JSON.stringify(queries).includes(IP));
+  assert.ok(!JSON.stringify(calls).includes(IP));
+  assert.match(rows()[0].ip_hash, /^[0-9a-f]{64}$/);
+
+  const day = new Date('2026-12-22T00:00:00Z');
+  const base = await hashIp(IP, day, 's');
+  assert.equal(await hashIp(IP, new Date('2026-12-22T23:59:59Z'), 's'), base);
+  assert.notEqual(await hashIp(IP, new Date('2026-12-23T00:00:00Z'), 's'), base);
+  assert.notEqual(await hashIp(IP, day, 'other'), base);
+  assert.notEqual(await hashIp(IP, day), base);
+});
+
+test('migration 002 turns the first schema into schema.sql', () => {
+  const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+  const describe = (...scripts) => {
+    const db = new DatabaseSync(':memory:');
+    for (const sql of scripts) db.exec(sql);
+    const names = db.prepare("SELECT type, name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name").all();
+    return JSON.stringify([names, ...names.map(({ type, name }) =>
+      db.prepare(`PRAGMA ${type === 'table' ? 'table_info' : 'index_info'}(${name})`).all())]);
+  };
+  const first = `CREATE TABLE messages (id INTEGER PRIMARY KEY AUTOINCREMENT, token TEXT NOT NULL UNIQUE,
+    created_at TEXT NOT NULL, type TEXT NOT NULL, lang TEXT NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL,
+    phone TEXT NOT NULL, details TEXT NOT NULL, message TEXT NOT NULL, notified INTEGER NOT NULL DEFAULT 0);
+    CREATE INDEX messages_created_at ON messages (created_at);`;
+  assert.equal(describe(first, read('migrations/002_limits.sql')), describe(read('schema.sql')));
+});
+
+// ---- contact.js in a minimal fake page
+
+async function submitForm(status) {
+  const attrs = (o) => ({ getAttribute: (k) => o[k] ?? null });
+  const statusLine = { ...attrs({ 'data-sent': 'SENT', 'data-failed': 'FAILED', 'data-limited': 'LIMITED' }), textContent: '' };
+  const radio = {
+    ...attrs({ 'data-subject': 'Altro' }), value: 'other', addEventListener() {},
+    parentNode: { querySelector: () => ({ textContent: 'Altro' }) }
+  };
+  const button = { disabled: false };
+  const fields = { name: 'Ada', email: 'ada@example.com', phone: '', message: 'Ciao', website: '' };
+  let submit, body;
+  let resets = 0;
+  const form = {
+    ...attrs({ 'data-endpoint': '/api/contact' }),
+    querySelectorAll: (q) => (q === 'input[name="type"]' ? [radio] : []),
+    querySelector: (q) => ({
+      '.form-status': statusLine, 'button[type="submit"]': button,
+      'input[name="type"]:checked': radio, '.form-choice': attrs({ 'data-label': 'x' })
+    })[q] ?? null,
+    elements: { namedItem: (n) => ({ value: fields[n] }) },
+    addEventListener: (_, fn) => { submit = fn; },
+    reportValidity: () => true,
+    reset: () => { resets += 1; }
+  };
+  vm.runInNewContext(readFileSync(new URL('assets/js/contact.js', ROOT), 'utf8'), {
+    document: { getElementById: (id) => (id === 'contact-form' ? form : null), documentElement: attrs({ lang: 'it' }) },
+    performance: { now: () => 3000.4 },
+    fetch: async (url, init) => { body = JSON.parse(init.body); return new Response('{}', { status }); }
+  });
+  submit({ preventDefault() {} });
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  return { text: statusLine.textContent, resets, body, disabled: button.disabled };
+}
+
+test('contact.js: 429 has its own message and keeps the form', async () => {
+  const limited = await submitForm(429);
+  assert.equal(limited.text, 'LIMITED');
+  assert.equal(limited.resets, 0);
+  assert.equal(limited.disabled, false);
+  assert.equal(limited.body.elapsed, 3000);
+  const ok = await submitForm(200);
+  assert.deepEqual([ok.text, ok.resets], ['SENT', 1]);
+  const failed = await submitForm(502);
+  assert.deepEqual([failed.text, failed.resets], ['FAILED', 0]);
+});
+
 // ---- Alignment with the site
 
 test('labels match the options of contact.html and the texts of _i18n/it.yml', () => {
@@ -604,7 +849,7 @@ test('labels match the options of contact.html and the texts of _i18n/it.yml', (
 
 test('accepts what contact.js builds', async () => {
   const payload = buildPayload({
-    type: 'team', name: 'Ada', email: 'ada@example.com', phone: '', message: 'Hi', lang: 'en', hp: '',
+    type: 'team', name: 'Ada', email: 'ada@example.com', phone: '', message: 'Hi', lang: 'en', hp: '', elapsed: 9000,
     details: [{ name: 'tech', value: '' }, { name: 'commitment', value: 'full-time' }]
   });
   assert.equal((await post(payload)).status, 200);

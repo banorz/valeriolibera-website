@@ -75,6 +75,7 @@ contact:
   send: invia
   sent: "Messaggio inviato. Ti rispondo al più presto."
   failed: "Invio non riuscito. Riprova o scrivimi a contact@valeriolibera.it."
+  limited: "Troppi invii in questo momento. Riprova più tardi o scrivimi a contact@valeriolibera.it."
   copy: copia
   copied: "fatto"
   form_hint: "Apre il tuo programma di posta con il messaggio già compilato."

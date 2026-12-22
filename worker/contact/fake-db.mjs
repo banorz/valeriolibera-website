@@ -14,8 +14,8 @@ export function createFakeDb(onQuery = () => {}) {
       bind: (...values) => ({
         async run() {
           onQuery(sql, values);
-          sqlite.prepare(sql).run(...values);
-          return { success: true };
+          const { changes } = sqlite.prepare(sql).run(...values);
+          return { success: true, meta: { changes } };
         },
         async first() {
           onQuery(sql, values);

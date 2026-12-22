@@ -75,6 +75,7 @@ contact:
   send: send
   sent: "Message sent. I'll get back to you soon."
   failed: "Sending failed. Try again or write to me at contact@valeriolibera.it."
+  limited: "Too many messages right now. Try again later or write to me at contact@valeriolibera.it."
   copy: copy
   copied: "done"
   form_hint: "Opens your mail app with the message filled in."
