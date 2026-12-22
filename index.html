@@ -26,20 +26,20 @@ title: pages.home
       <span class="term-label">{% t pages.info %}</span>
       <span class="term-hint">{% t home.hint_info %}</span>
     </a>
-    <a class="term-row" href="{{ site.baseurl }}/work/" data-key="2">
+    <a class="term-row" href="{{ site.baseurl }}/projects/" data-key="2">
       <span class="term-tag">02</span>
+      <span class="term-label">{% t pages.projects %}</span>
+      <span class="term-hint">{% t home.hint_projects %}</span>
+    </a>
+    <a class="term-row" href="{{ site.baseurl }}/work/" data-key="3">
+      <span class="term-tag">03</span>
       <span class="term-label">{% t pages.work %}</span>
       <span class="term-hint">{% t home.hint_work %}</span>
     </a>
-    <a class="term-row" href="{{ site.baseurl }}/contact/" data-key="3">
-      <span class="term-tag">03</span>
+    <a class="term-row" href="{{ site.baseurl }}/contact/" data-key="4">
+      <span class="term-tag">04</span>
       <span class="term-label">{% t pages.contact %}</span>
       <span class="term-hint">{% t home.hint_contact %}</span>
-    </a>
-    <a class="term-row" href="https://www.kloakarecords.it/" target="_blank" rel="noopener" data-key="4" data-external>
-      <span class="term-tag">04</span>
-      <span class="term-label">{% t pages.music %}</span>
-      <span class="term-hint">{% t home.hint_music %} &#8599;</span>
     </a>
   </nav>
 
@@ -110,7 +110,6 @@ title: pages.home
     });
 
     rows.forEach(function (row) {
-      if (row.hasAttribute('data-external')) return;
       row.addEventListener('click', function (e) {
         if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
@@ -126,12 +125,8 @@ title: pages.home
       var row = document.querySelector('#term-menu .term-row[data-key="' + e.key + '"]');
       if (!row) return;
       e.preventDefault();
-      if (row.hasAttribute('data-external')) {
-        window.open(row.href, '_blank', 'noopener');
-      } else {
-        row.focus();
-        leaveTo(row.href);
-      }
+      row.focus();
+      leaveTo(row.href);
     });
   })();
 </script>

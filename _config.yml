@@ -23,6 +23,9 @@ twitter_pagename: banorz1
 facebook_pagename: ban23
 linkedin_pagename: valerio-libera
 github_pagename: banorz
+# Contact form backend (contact.html / assets/js/contact.js): URL that receives
+# a JSON POST. Empty = the form opens a mailto: instead.
+contact_endpoint: ""
 
 collections:
   works:

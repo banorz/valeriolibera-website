@@ -9,48 +9,92 @@ global:
 pages:
   home: home
   info: info
-  work: lavoro
-  blog: blog
+  projects: progetti
+  work: lavori
   contact: contatto
-  music: musica
 home:
   description: Software & Audio Engineer
   intro: "Sviluppo piattaforme web, applicazioni mobile native e architetture software complesse, con un approccio pragmatico e orientato alle persone."
   hint_info: "chi sono"
-  hint_work: "i miei progetti"
-  hint_contact: "scrivimi"
-  hint_music: "kloaka records"
+  hint_projects: "prodotti e open source"
+  hint_work: "lavori per clienti"
+  hint_contact: "parliamo del tuo progetto"
   keys: "[1-4] per navigare"
 info:
   aboutme: Ho ottenuto la laurea in Ingegneria Informatica nel 2016, ma lavoro in campo informatico da sempre. Fino ai 20 anni ho avuto esperienze da sistemista e tecnico, in seguito mi sono mosso verso lo sviluppo di software e l'analisi di architetture sempre più complesse. Attualmente lavoro come libero professionista.
   network: Gli esseri umani sentono il bisogno di unirsi e di formare una rete, la ragione è che quando si è in gruppo le sfide della vita sono più semplici da superare. Nel campo della tecnologia questo è ancora più vero, poiché le sfide diventano giorno dopo giorno sempre più complesse. Credo nel valore della comunicazione e nella necessità di formare una rete di professionalità anche molto diverse tra loro. Una rete che permetta di realizzare progetti in tempo minore, con costi più sostenibili e con un'umanità maggiore.
-  cv: link cv
+  music: "Fuori dal codice suono e registro musica:"
+projects:
+  status_live: "[ LIVE ]"
+  status_dev: "[ IN SVILUPPO ]"
+  visit: "visita"
+  all_on_github: "tutto il resto su github"
 contact:
-  email: inviami una e-mail
-  other: o contattami qua
+  intro: "Hai un'idea per un progetto? Ti serve una consulenza per la tua azienda? Raccontami cosa ti serve."
+  need: "Di cosa hai bisogno?"
+  type_project: "Ho un'idea per un progetto"
+  type_consulting: "Mi serve una consulenza per la mia azienda"
+  type_team: "Cerco uno sviluppatore per il mio team"
+  type_other: "Altro"
+  subject_project: "Progetto"
+  subject_consulting: "Consulenza"
+  subject_team: "Team"
+  subject_other: "Altro"
+  choose: "scegli"
+  optional: "(facoltativo)"
+  stage: "A che punto sei?"
+  stage_idea: "Solo un'idea"
+  stage_specs: "Ho già specifiche o design"
+  stage_existing: "Esiste già qualcosa da migliorare"
+  timing: "Tempi"
+  timing_asap: "Appena possibile"
+  timing_months: "Entro 1–3 mesi"
+  timing_relaxed: "Senza fretta"
+  budget: "Budget indicativo"
+  budget_unknown: "Non lo so ancora"
+  budget_2k: "Fino a 2.000 €"
+  budget_5k: "2.000–5.000 €"
+  budget_15k: "5.000–15.000 €"
+  budget_more: "Oltre 15.000 €"
+  company: "Azienda"
+  topic: "Su cosa?"
+  topic_architecture: "Architettura software"
+  topic_performance: "Codice esistente e prestazioni"
+  topic_mobile: "App mobile"
+  topic_xr: "Realtà virtuale o aumentata"
+  topic_other: "Altro"
+  tech: "Tecnologie"
+  commitment: "Impegno"
+  commitment_project: "A progetto"
+  commitment_part: "Part-time"
+  commitment_full: "Full-time"
+  name: "nome"
+  email: "e-mail"
+  phone: "telefono"
+  message: "messaggio"
   send: invia
+  sent: "Messaggio inviato. Ti rispondo al più presto."
+  failed: "Invio non riuscito. Riprova o scrivimi a contact@valeriolibera.it."
   copy: copia
   copied: "fatto"
   form_hint: "Apre il tuo programma di posta con il messaggio già compilato."
-  message: messaggio
-  emailmessage: scrivi la tua e-mail
-  disabled: disabilitato
   footer: --- Sede legale<br>Valerio Libera<br>Via Val Santerno 26 00141 Roma<br>Partita IVA - 15188751000<br>
-  yourname: -- your name
-  yourmail: -- your e-mail
-  yournumber: -- your number
 work:
-  knowledge: conoscenze
-  specialized: specializzato
   cv: altri nel
 works:
+  name_chromos: Chromos
+  description_chromos: Piattaforma web per il restauro e la colorizzazione con intelligenza artificiale di microfilm di manoscritti storici. Progettata e sviluppata per Altair4 Multimedia nell'ambito della piattaforma EcoMic. Laravel, Vue 3, PostgreSQL.
+  name_conspector: Conspector
+  description_conspector: Piattaforma web per gestire dataset di profili ceramici e progetti di ricostruzione 3D di reperti archeologici, con un'estensione per Blender che confronta i profili con la scansione del reperto. Sviluppata per Altair4 Multimedia nell'ambito della piattaforma EcoMic.
+  name_mela: Melarossa
+  description_mela: Responsabile tecnico delle app Android e iOS di Melarossa e sviluppatore principale del backend Laravel che le serve. Melarossa è un prodotto di Grapho S.r.l.
+  name_youderm: YouDermoscopy Training
+  description_youderm: API e backoffice in Laravel dell'app di formazione per dermatologi, inclusa la migrazione dalla piattaforma precedente. Sviluppato per StepApp.
   name_egy: Antico Egitto 3D
   description_egy: App per dispositivi Android e Windows che permette di esplorare i contenuti di Altair 4 Multimedia riguardanti l'Antico Egitto. L'app è stata sviluppata in ambiente nativo e ha un focus sull'interattività multimediale.
   name_kids: Happy Kids Games
   description_kids: Esperienza come sviluppatore per framework Corona SDK, realizzazione di un gioco educativo 2D per piattaforme Android/iOS
   name_cordo: Manutenzione app Cordova
   description_cordo: Manutenzione e sviluppo di nuove feature per App realizzate da StepApp con tecnologia Cordova. Le app sono state create per un cliente che lavora in ambito medico.
-  name_mela:  Full Stack Web Developer e Mobile Lead Developer
-  description_mela: Manutenzione e sviluppo di nuove feature per plugin Wordpress e App native per una società che si occupa di diete online.
   name_pano: Sviluppatore tour virtuale con KRPano
   description_pano: Sviluppato tour virtuale del duomo di Modena per Altair4

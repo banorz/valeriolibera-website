@@ -1,0 +1,44 @@
+---
+layout: default
+title: pages.projects
+permalink: /projects/
+---
+
+<!-- Own products: _data/projects.yml -->
+<div class="projects-section">
+  <h3 style="font-size: 1.1em; margin-bottom: 10px;">- collection.products</h3>
+  <div class="projects-grid">
+    {% for project in site.data.projects %}
+    <div class="work-card project-card">
+      <div class="project-head">
+        <div class="work-title">{{ project.name }}</div>
+        <span class="project-status">{% if project.status == "live" %}{% t projects.status_live %}{% else %}{% t projects.status_dev %}{% endif %}</span>
+      </div>
+      <p class="work-desc">{% if site.lang == "it" %}{{ project.desc_it }}{% else %}{{ project.desc_en }}{% endif %}</p>
+      <div class="tech-grid project-stack">
+        {% for tech in project.stack %}<span class="tech-tag">{{ tech }}</span>{% endfor %}
+      </div>
+      {% if project.url %}
+      <a class="ulink project-link" href="{{ project.url }}" target="_blank" rel="noopener">{% t projects.visit %} &#8599;</a>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Open source: _data/opensource.yml -->
+<div class="projects-section">
+  <h3 style="font-size: 1.1em; margin-bottom: 10px;">- collection.open_source</h3>
+  <ul class="oss-list">
+    {% for repo in site.data.opensource %}
+    <li class="oss-item">
+      <a class="ulink oss-name" href="{{ repo.url }}" target="_blank" rel="noopener">{{ repo.name }}</a>
+      <span class="oss-lang">{{ repo.lang }}</span>
+      <span class="oss-desc">{% if site.lang == "it" %}{{ repo.desc_it }}{% else %}{{ repo.desc_en }}{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="oss-more">
+    <a class="ulink" href="https://github.com/{{ site.github_pagename }}" target="_blank" rel="noopener">{% t projects.all_on_github %} &#8599;</a>
+  </p>
+</div>

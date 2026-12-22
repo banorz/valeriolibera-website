@@ -2,18 +2,25 @@
   {% assign ordered_works = site.works | sort:"order_number" %}
   {% for work in ordered_works %}
     {% capture picture %}{{work.slug}}.png{% endcapture %}
-    <div class="work-card">
+    {% comment %} image: false = no assets/images/works/<slug>.png for this work {% endcomment %}
+    <div class="work-card{% if work.image == false %} no-image{% endif %}">
       <div class="work-title">{% t work.name %}</div>
-      
+
+      {% if work.image != false %}
       <div class="work-image-wrapper">
-        <a href="{{ work.link }}" target="_blank">
+        {% if work.link %}<a href="{{ work.link }}" target="_blank" rel="noopener">{% endif %}
           <img src="{{ '/assets/images/works/' | prepend: site.baseurl_root | append: picture }}" alt="{% t work.name %}">
-        </a>
+        {% if work.link %}</a>{% endif %}
       </div>
-      
+      {% endif %}
+
       <div class="work-desc">
         {% t work.description %}
       </div>
+
+      {% if work.image == false and work.link %}
+      <a class="ulink work-link" href="{{ work.link }}" target="_blank" rel="noopener">{% t projects.visit %} &#8599;</a>
+      {% endif %}
     </div>
   {% endfor %}
 </div>

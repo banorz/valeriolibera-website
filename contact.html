@@ -4,45 +4,121 @@ title: pages.contact
 permalink: /contact/
 ---
 
-<script>
-  function send(){
-    var yourname = document.getElementById("name").value;
-    var yournum = document.getElementById("tel").value;
-    var yourmail = document.getElementById("mail").value;
-    var yourmessage = document.getElementById("body").value;
-    var subject = "INFO - " + yourmail;
-    var body = encodeURIComponent(yourmessage + "\n\n" + yourname + "\n" + yournum + "\n" + yourmail);
-    window.open('mailto:contact@valeriolibera.it?subject=' + subject + '&body=' + body);
-  }
-</script>
-
 <div class="contact-layout">
-  <!-- Left Side: Styled Tech Form -->
+  <!-- Left Side: guided request form (logic in assets/js/contact.js) -->
+  {% assign contact_endpoint = site.contact_endpoint | default: "" %}
   <div class="contact-form-box">
-    <h3 style="font-size: 1.1em; margin-bottom: 20px;">[ SEND_MESSAGE ]</h3>
-    
-    <div class="form-group">
-      <label for="name">{% t contact.yourname %}</label>
-      <input class="contact-field" id="name" placeholder="Mario Rossi" type="text">
-    </div>
-    
-    <div class="form-group">
-      <label for="tel">{% t contact.yournumber %}</label>
-      <input class="contact-field" id="tel" placeholder="+39 33333333" type="tel">
-    </div>
-    
-    <div class="form-group">
-      <label for="mail">{% t contact.yourmail %}</label>
-      <input class="contact-field" id="mail" placeholder="mail@mail.com" type="email">
-    </div>
-    
-    <div class="form-group">
-      <label for="body">{% t contact.message %}</label>
-      <textarea id="body" rows="6" placeholder="{% t contact.emailmessage %}"></textarea>
-    </div>
-    
-    <button class="contact-btn" onclick="send()">{% t contact.send %}</button>
-    <p class="form-hint">{% t contact.form_hint %}</p>
+    <h3 style="font-size: 1.1em; margin-bottom: 10px;">[ SEND_MESSAGE ]</h3>
+    <p class="form-intro">{% t contact.intro %}</p>
+
+    <form id="contact-form" class="contact-form" data-endpoint="{{ contact_endpoint }}" action="mailto:{{ site.email }}" method="post" enctype="text/plain">
+      <fieldset class="form-choice" data-label="{% t contact.need %}">
+        <legend>-- {% t contact.need %}</legend>
+        <div class="choice-list">
+          <label class="choice"><input type="radio" name="type" value="project" data-subject="{% t contact.subject_project %}" required><span>{% t contact.type_project %}</span></label>
+          <label class="choice"><input type="radio" name="type" value="consulting" data-subject="{% t contact.subject_consulting %}"><span>{% t contact.type_consulting %}</span></label>
+          <label class="choice"><input type="radio" name="type" value="team" data-subject="{% t contact.subject_team %}"><span>{% t contact.type_team %}</span></label>
+          <label class="choice"><input type="radio" name="type" value="other" data-subject="{% t contact.subject_other %}"><span>{% t contact.type_other %}</span></label>
+        </div>
+      </fieldset>
+
+      <!-- Conditional groups: hidden and disabled by contact.js until their type is chosen.
+           Without JS they all stay visible; required is added by JS (data-required). -->
+      <fieldset class="form-cond" data-when="project">
+        <div class="form-group">
+          <label for="cf-stage">-- {% t contact.stage %}</label>
+          <select class="contact-field" id="cf-stage" name="stage" data-label="{% t contact.stage %}" data-required>
+            <option value="">{% t contact.choose %}</option>
+            <option value="idea">{% t contact.stage_idea %}</option>
+            <option value="specs">{% t contact.stage_specs %}</option>
+            <option value="existing">{% t contact.stage_existing %}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cf-timing">-- {% t contact.timing %}</label>
+          <select class="contact-field" id="cf-timing" name="timing" data-label="{% t contact.timing %}" data-required>
+            <option value="">{% t contact.choose %}</option>
+            <option value="asap">{% t contact.timing_asap %}</option>
+            <option value="1-3-months">{% t contact.timing_months %}</option>
+            <option value="no-rush">{% t contact.timing_relaxed %}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cf-budget">-- {% t contact.budget %} {% t contact.optional %}</label>
+          <select class="contact-field" id="cf-budget" name="budget" data-label="{% t contact.budget %}">
+            <option value="unknown">{% t contact.budget_unknown %}</option>
+            <option value="up-to-2000">{% t contact.budget_2k %}</option>
+            <option value="2000-5000">{% t contact.budget_5k %}</option>
+            <option value="5000-15000">{% t contact.budget_15k %}</option>
+            <option value="over-15000">{% t contact.budget_more %}</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-cond" data-when="consulting">
+        <div class="form-group">
+          <label for="cf-company">-- {% t contact.company %} {% t contact.optional %}</label>
+          <input class="contact-field" id="cf-company" name="company" type="text" autocomplete="organization" data-label="{% t contact.company %}">
+        </div>
+        <div class="form-group">
+          <label for="cf-topic">-- {% t contact.topic %}</label>
+          <select class="contact-field" id="cf-topic" name="topic" data-label="{% t contact.topic %}" data-required>
+            <option value="">{% t contact.choose %}</option>
+            <option value="architecture">{% t contact.topic_architecture %}</option>
+            <option value="performance">{% t contact.topic_performance %}</option>
+            <option value="mobile">{% t contact.topic_mobile %}</option>
+            <option value="xr">{% t contact.topic_xr %}</option>
+            <option value="other">{% t contact.topic_other %}</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-cond" data-when="team">
+        <div class="form-group">
+          <label for="cf-tech">-- {% t contact.tech %} {% t contact.optional %}</label>
+          <input class="contact-field" id="cf-tech" name="tech" type="text" data-label="{% t contact.tech %}">
+        </div>
+        <div class="form-group">
+          <label for="cf-commitment">-- {% t contact.commitment %}</label>
+          <select class="contact-field" id="cf-commitment" name="commitment" data-label="{% t contact.commitment %}" data-required>
+            <option value="">{% t contact.choose %}</option>
+            <option value="project">{% t contact.commitment_project %}</option>
+            <option value="part-time">{% t contact.commitment_part %}</option>
+            <option value="full-time">{% t contact.commitment_full %}</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <div class="form-group">
+        <label for="cf-name">-- {% t contact.name %}</label>
+        <input class="contact-field" id="cf-name" name="name" type="text" autocomplete="name" placeholder="Mario Rossi" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cf-email">-- {% t contact.email %}</label>
+        <input class="contact-field" id="cf-email" name="email" type="email" autocomplete="email" placeholder="mail@mail.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cf-phone">-- {% t contact.phone %} {% t contact.optional %}</label>
+        <input class="contact-field" id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+39 333 3333333">
+      </div>
+
+      <div class="form-group">
+        <label for="cf-message">-- {% t contact.message %}</label>
+        <textarea id="cf-message" name="message" rows="6" required></textarea>
+      </div>
+
+      <!-- Honeypot: humans never see or fill it -->
+      <div class="form-hp" aria-hidden="true">
+        <label for="cf-website">website</label>
+        <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" class="contact-btn">{% t contact.send %}</button>
+      <p class="form-status" role="status" aria-live="polite" data-sent="{% t contact.sent %}" data-failed="{% t contact.failed %}"></p>
+      {% if contact_endpoint == "" %}<p class="form-hint" id="cf-hint">{% t contact.form_hint %}</p>{% endif %}
+    </form>
   </div>
 
   <!-- Right Side: Details & Coordinates -->
@@ -130,3 +206,5 @@ permalink: /contact/
     });
   })();
 </script>
+
+<script src='{{ "/assets/js/contact.js" | prepend: site.baseurl_root }}?v={{ site.time | date: "%Y%m%d%H%M%S" }}'></script>

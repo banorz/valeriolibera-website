@@ -1,0 +1,24 @@
+# Open source repositories, shown on /projects/ (projects.html). One entry per repo.
+- name: radtune
+  url: https://github.com/banorz/radtune
+  lang: C++
+  desc_it: "Strumento da riga di comando per regolare le GPU AMD (overclock, undervolt, limiti di potenza) tramite l'SDK ADLX."
+  desc_en: "Command-line tool to tune AMD GPUs (overclock, undervolt, power limits) through the ADLX SDK."
+
+- name: nvapi-megageometry-dxr
+  url: https://github.com/banorz/nvapi-megageometry-dxr
+  lang: C++
+  desc_it: "Wrapper non ufficiale che traduce NVIDIA RTX Mega Geometry in DirectX Raytracing sulle Radeon RX 9000."
+  desc_en: "Unofficial wrapper that translates NVIDIA RTX Mega Geometry to DirectX Raytracing on Radeon RX 9000 cards."
+
+- name: recberry
+  url: https://github.com/banorz/recberry
+  lang: Python
+  desc_it: "Registratore audio multicanale per Raspberry Pi con interfaccia touch e registrazione FLAC."
+  desc_en: "Multichannel audio recorder for Raspberry Pi with a touch interface and FLAC recording."
+
+- name: wakeduino
+  url: https://github.com/banorz/wakeduino-server
+  lang: C++ / Flutter
+  desc_it: "Accende i dispositivi della rete locale con Wake-on-LAN tramite un Arduino e un'app client."
+  desc_en: "Wakes up devices on the local network with Wake-on-LAN through an Arduino and a client app."
