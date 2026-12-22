@@ -16,7 +16,8 @@
   }
 
   // msg: { type, typeLabel, typeText, subjectTag, name, email, phone, message,
-  //        details: [{ name, label, value, text }], lang, hp }
+  //        details: [{ name, label, value, text }], lang, hp,
+  //        elapsed (ms from page load to submit) }
   function buildMailto(msg, to) {
     var subject = '[' + msg.subjectTag + '] ' + msg.name;
     var lines = [cleanLabel(msg.typeLabel) + ': ' + msg.typeText];
@@ -46,7 +47,8 @@
       message: msg.message,
       details: details,
       lang: msg.lang,
-      hp: msg.hp || ''
+      hp: msg.hp || '',
+      elapsed: msg.elapsed
     };
   }
 
@@ -123,7 +125,8 @@
       message: value('message'),
       details: details,
       lang: document.documentElement.getAttribute('lang') || '',
-      hp: value('website')
+      hp: value('website'),
+      elapsed: Math.round(performance.now())
     };
   }
 
@@ -151,6 +154,10 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(buildPayload(msg))
     }).then(function (res) {
+      if (res.status === 429) {
+        say('limited'); // the form keeps its content
+        return;
+      }
       if (!res.ok) throw new Error('HTTP ' + res.status);
       form.reset();
       syncGroups();
