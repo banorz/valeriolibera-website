@@ -25,7 +25,7 @@ linkedin_pagename: valerio-libera
 github_pagename: banorz
 # Contact form backend (contact.html / assets/js/contact.js): URL that receives
 # a JSON POST. Empty = the form opens a mailto: instead.
-contact_endpoint: ""
+contact_endpoint: "/api/contact"
 
 collections:
   works:
@@ -61,5 +61,6 @@ exclude:
   - README.md
   - .cursorrules
   - vendor
+  - worker
 languages: ["en","it"]
 exclude_from_localizations: ["assets","css"]

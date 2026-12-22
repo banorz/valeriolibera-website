@@ -58,7 +58,7 @@ permalink: /contact/
       <fieldset class="form-cond" data-when="consulting">
         <div class="form-group">
           <label for="cf-company">-- {% t contact.company %} {% t contact.optional %}</label>
-          <input class="contact-field" id="cf-company" name="company" type="text" autocomplete="organization" data-label="{% t contact.company %}">
+          <input class="contact-field" id="cf-company" name="company" type="text" maxlength="200" autocomplete="organization" data-label="{% t contact.company %}">
         </div>
         <div class="form-group">
           <label for="cf-topic">-- {% t contact.topic %}</label>
@@ -76,7 +76,7 @@ permalink: /contact/
       <fieldset class="form-cond" data-when="team">
         <div class="form-group">
           <label for="cf-tech">-- {% t contact.tech %} {% t contact.optional %}</label>
-          <input class="contact-field" id="cf-tech" name="tech" type="text" data-label="{% t contact.tech %}">
+          <input class="contact-field" id="cf-tech" name="tech" type="text" maxlength="200" data-label="{% t contact.tech %}">
         </div>
         <div class="form-group">
           <label for="cf-commitment">-- {% t contact.commitment %}</label>
@@ -91,22 +91,22 @@ permalink: /contact/
 
       <div class="form-group">
         <label for="cf-name">-- {% t contact.name %}</label>
-        <input class="contact-field" id="cf-name" name="name" type="text" autocomplete="name" placeholder="Mario Rossi" required>
+        <input class="contact-field" id="cf-name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Mario Rossi" required>
       </div>
 
       <div class="form-group">
         <label for="cf-email">-- {% t contact.email %}</label>
-        <input class="contact-field" id="cf-email" name="email" type="email" autocomplete="email" placeholder="mail@mail.com" required>
+        <input class="contact-field" id="cf-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="mail@mail.com" required>
       </div>
 
       <div class="form-group">
         <label for="cf-phone">-- {% t contact.phone %} {% t contact.optional %}</label>
-        <input class="contact-field" id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+39 333 3333333">
+        <input class="contact-field" id="cf-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+39 333 3333333">
       </div>
 
       <div class="form-group">
         <label for="cf-message">-- {% t contact.message %}</label>
-        <textarea id="cf-message" name="message" rows="6" required></textarea>
+        <textarea id="cf-message" name="message" rows="6" maxlength="5000" required></textarea>
       </div>
 
       <!-- Honeypot: humans never see or fill it -->
