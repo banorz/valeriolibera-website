@@ -51,10 +51,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- javascript includes -->
-  <script src='/assets/js/corruption.js?v=20261222075211'></script>
-  <script src='/assets/js/site.js?v=20261222075211'></script>
+  <script src='/assets/js/corruption.js?v=20261222085326'></script>
+  <script src='/assets/js/site.js?v=20261222085326'></script>
     <!-- css includes -->
-  <link rel="stylesheet" href='/css/main.css?v=20261222075211'>
+  <link rel="stylesheet" href='/css/main.css?v=20261222085326'>
 
 </head>
 
@@ -95,7 +95,7 @@
     <h3 style="font-size: 1.1em; margin-bottom: 10px;">[ SEND_MESSAGE ]</h3>
     <p class="form-intro">Got an idea for a project? Need advice for your company? Tell me what you need.</p>
 
-    <form id="contact-form" class="contact-form" data-endpoint="" action="mailto:contact@valeriolibera.it" method="post" enctype="text/plain">
+    <form id="contact-form" class="contact-form" data-endpoint="/api/contact" action="mailto:contact@valeriolibera.it" method="post" enctype="text/plain">
       <fieldset class="form-choice" data-label="What do you need?">
         <legend>-- What do you need?</legend>
         <div class="choice-list">
@@ -142,7 +142,7 @@
       <fieldset class="form-cond" data-when="consulting">
         <div class="form-group">
           <label for="cf-company">-- Company (optional)</label>
-          <input class="contact-field" id="cf-company" name="company" type="text" autocomplete="organization" data-label="Company">
+          <input class="contact-field" id="cf-company" name="company" type="text" maxlength="200" autocomplete="organization" data-label="Company">
         </div>
         <div class="form-group">
           <label for="cf-topic">-- About what?</label>
@@ -160,7 +160,7 @@
       <fieldset class="form-cond" data-when="team">
         <div class="form-group">
           <label for="cf-tech">-- Technologies (optional)</label>
-          <input class="contact-field" id="cf-tech" name="tech" type="text" data-label="Technologies">
+          <input class="contact-field" id="cf-tech" name="tech" type="text" maxlength="200" data-label="Technologies">
         </div>
         <div class="form-group">
           <label for="cf-commitment">-- Commitment</label>
@@ -175,22 +175,22 @@
 
       <div class="form-group">
         <label for="cf-name">-- name</label>
-        <input class="contact-field" id="cf-name" name="name" type="text" autocomplete="name" placeholder="Mario Rossi" required>
+        <input class="contact-field" id="cf-name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Mario Rossi" required>
       </div>
 
       <div class="form-group">
         <label for="cf-email">-- e-mail</label>
-        <input class="contact-field" id="cf-email" name="email" type="email" autocomplete="email" placeholder="mail@mail.com" required>
+        <input class="contact-field" id="cf-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="mail@mail.com" required>
       </div>
 
       <div class="form-group">
         <label for="cf-phone">-- phone (optional)</label>
-        <input class="contact-field" id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+39 333 3333333">
+        <input class="contact-field" id="cf-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+39 333 3333333">
       </div>
 
       <div class="form-group">
         <label for="cf-message">-- message</label>
-        <textarea id="cf-message" name="message" rows="6" required></textarea>
+        <textarea id="cf-message" name="message" rows="6" maxlength="5000" required></textarea>
       </div>
 
       <!-- Honeypot: humans never see or fill it -->
@@ -201,7 +201,7 @@
 
       <button type="submit" class="contact-btn">send</button>
       <p class="form-status" role="status" aria-live="polite" data-sent="Message sent. I'll get back to you soon." data-failed="Sending failed. Try again or write to me at contact@valeriolibera.it."></p>
-      <p class="form-hint" id="cf-hint">Opens your mail app with the message filled in.</p>
+      
     </form>
   </div>
 
@@ -291,7 +291,7 @@
   })();
 </script>
 
-<script src='/assets/js/contact.js?v=20261222075211'></script>
+<script src='/assets/js/contact.js?v=20261222085326'></script>
 
     </div>
 

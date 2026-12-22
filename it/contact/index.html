@@ -36,10 +36,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- javascript includes -->
-  <script src='/assets/js/corruption.js?v=20261222075211'></script>
-  <script src='/assets/js/site.js?v=20261222075211'></script>
+  <script src='/assets/js/corruption.js?v=20261222085326'></script>
+  <script src='/assets/js/site.js?v=20261222085326'></script>
     <!-- css includes -->
-  <link rel="stylesheet" href='/css/main.css?v=20261222075211'>
+  <link rel="stylesheet" href='/css/main.css?v=20261222085326'>
 
 </head>
 
@@ -80,7 +80,7 @@
     <h3 style="font-size: 1.1em; margin-bottom: 10px;">[ SEND_MESSAGE ]</h3>
     <p class="form-intro">Hai un'idea per un progetto? Ti serve una consulenza per la tua azienda? Raccontami cosa ti serve.</p>
 
-    <form id="contact-form" class="contact-form" data-endpoint="" action="mailto:contact@valeriolibera.it" method="post" enctype="text/plain">
+    <form id="contact-form" class="contact-form" data-endpoint="/api/contact" action="mailto:contact@valeriolibera.it" method="post" enctype="text/plain">
       <fieldset class="form-choice" data-label="Di cosa hai bisogno?">
         <legend>-- Di cosa hai bisogno?</legend>
         <div class="choice-list">
@@ -127,7 +127,7 @@
       <fieldset class="form-cond" data-when="consulting">
         <div class="form-group">
           <label for="cf-company">-- Azienda (facoltativo)</label>
-          <input class="contact-field" id="cf-company" name="company" type="text" autocomplete="organization" data-label="Azienda">
+          <input class="contact-field" id="cf-company" name="company" type="text" maxlength="200" autocomplete="organization" data-label="Azienda">
         </div>
         <div class="form-group">
           <label for="cf-topic">-- Su cosa?</label>
@@ -145,7 +145,7 @@
       <fieldset class="form-cond" data-when="team">
         <div class="form-group">
           <label for="cf-tech">-- Tecnologie (facoltativo)</label>
-          <input class="contact-field" id="cf-tech" name="tech" type="text" data-label="Tecnologie">
+          <input class="contact-field" id="cf-tech" name="tech" type="text" maxlength="200" data-label="Tecnologie">
         </div>
         <div class="form-group">
           <label for="cf-commitment">-- Impegno</label>
@@ -160,22 +160,22 @@
 
       <div class="form-group">
         <label for="cf-name">-- nome</label>
-        <input class="contact-field" id="cf-name" name="name" type="text" autocomplete="name" placeholder="Mario Rossi" required>
+        <input class="contact-field" id="cf-name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Mario Rossi" required>
       </div>
 
       <div class="form-group">
         <label for="cf-email">-- e-mail</label>
-        <input class="contact-field" id="cf-email" name="email" type="email" autocomplete="email" placeholder="mail@mail.com" required>
+        <input class="contact-field" id="cf-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="mail@mail.com" required>
       </div>
 
       <div class="form-group">
         <label for="cf-phone">-- telefono (facoltativo)</label>
-        <input class="contact-field" id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+39 333 3333333">
+        <input class="contact-field" id="cf-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+39 333 3333333">
       </div>
 
       <div class="form-group">
         <label for="cf-message">-- messaggio</label>
-        <textarea id="cf-message" name="message" rows="6" required></textarea>
+        <textarea id="cf-message" name="message" rows="6" maxlength="5000" required></textarea>
       </div>
 
       <!-- Honeypot: humans never see or fill it -->
@@ -186,7 +186,7 @@
 
       <button type="submit" class="contact-btn">invia</button>
       <p class="form-status" role="status" aria-live="polite" data-sent="Messaggio inviato. Ti rispondo al più presto." data-failed="Invio non riuscito. Riprova o scrivimi a contact@valeriolibera.it."></p>
-      <p class="form-hint" id="cf-hint">Apre il tuo programma di posta con il messaggio già compilato.</p>
+      
     </form>
   </div>
 
@@ -276,7 +276,7 @@
   })();
 </script>
 
-<script src='/assets/js/contact.js?v=20261222075211'></script>
+<script src='/assets/js/contact.js?v=20261222085326'></script>
 
     </div>
 
