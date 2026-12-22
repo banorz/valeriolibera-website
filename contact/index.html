@@ -51,10 +51,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- javascript includes -->
-  <script src='/assets/js/corruption.js?v=20261221190809'></script>
-  <script src='/assets/js/site.js?v=20261221190809'></script>
+  <script src='/assets/js/corruption.js?v=20261222075211'></script>
+  <script src='/assets/js/site.js?v=20261222075211'></script>
     <!-- css includes -->
-  <link rel="stylesheet" href='/css/main.css?v=20261221190809'>
+  <link rel="stylesheet" href='/css/main.css?v=20261222075211'>
 
 </head>
 
@@ -72,14 +72,14 @@
       <a href="/info/" class="command-link ">
         [ 01 // INFO ]
       </a>
+      <a href="/projects/" class="command-link ">
+        [ 02 // PROJECTS ]
+      </a>
       <a href="/work/" class="command-link ">
-        [ 02 // WORK ]
+        [ 03 // WORK ]
       </a>
       <a href="/contact/" class="command-link active">
-        [ 03 // CONTACT ]
-      </a>
-      <a href="https://www.kloakarecords.it/" target="_blank" class="command-link">
-        [ 04 // MUSIC ]
+        [ 04 // CONTACT ]
       </a>
     </nav>
   </header>
@@ -88,45 +88,121 @@
 
     <div class="main-div" id="main-content">
         <h2>pages.contact</h2>
-        <script>
-  function send(){
-    var yourname = document.getElementById("name").value;
-    var yournum = document.getElementById("tel").value;
-    var yourmail = document.getElementById("mail").value;
-    var yourmessage = document.getElementById("body").value;
-    var subject = "INFO - " + yourmail;
-    var body = encodeURIComponent(yourmessage + "\n\n" + yourname + "\n" + yournum + "\n" + yourmail);
-    window.open('mailto:contact@valeriolibera.it?subject=' + subject + '&body=' + body);
-  }
-</script>
-
-<div class="contact-layout">
-  <!-- Left Side: Styled Tech Form -->
+        <div class="contact-layout">
+  <!-- Left Side: guided request form (logic in assets/js/contact.js) -->
+  
   <div class="contact-form-box">
-    <h3 style="font-size: 1.1em; margin-bottom: 20px;">[ SEND_MESSAGE ]</h3>
-    
-    <div class="form-group">
-      <label for="name">-- your name</label>
-      <input class="contact-field" id="name" placeholder="Mario Rossi" type="text">
-    </div>
-    
-    <div class="form-group">
-      <label for="tel">-- your number</label>
-      <input class="contact-field" id="tel" placeholder="+39 33333333" type="tel">
-    </div>
-    
-    <div class="form-group">
-      <label for="mail">-- your e-mail</label>
-      <input class="contact-field" id="mail" placeholder="mail@mail.com" type="email">
-    </div>
-    
-    <div class="form-group">
-      <label for="body">message</label>
-      <textarea id="body" rows="6" placeholder="write your email"></textarea>
-    </div>
-    
-    <button class="contact-btn" onclick="send()">send</button>
-    <p class="form-hint">Opens your mail app with the message filled in.</p>
+    <h3 style="font-size: 1.1em; margin-bottom: 10px;">[ SEND_MESSAGE ]</h3>
+    <p class="form-intro">Got an idea for a project? Need advice for your company? Tell me what you need.</p>
+
+    <form id="contact-form" class="contact-form" data-endpoint="" action="mailto:contact@valeriolibera.it" method="post" enctype="text/plain">
+      <fieldset class="form-choice" data-label="What do you need?">
+        <legend>-- What do you need?</legend>
+        <div class="choice-list">
+          <label class="choice"><input type="radio" name="type" value="project" data-subject="Project" required><span>I have an idea for a project</span></label>
+          <label class="choice"><input type="radio" name="type" value="consulting" data-subject="Consulting"><span>I need advice for my company</span></label>
+          <label class="choice"><input type="radio" name="type" value="team" data-subject="Team"><span>I'm looking for a developer for my team</span></label>
+          <label class="choice"><input type="radio" name="type" value="other" data-subject="Other"><span>Something else</span></label>
+        </div>
+      </fieldset>
+
+      <!-- Conditional groups: hidden and disabled by contact.js until their type is chosen.
+           Without JS they all stay visible; required is added by JS (data-required). -->
+      <fieldset class="form-cond" data-when="project">
+        <div class="form-group">
+          <label for="cf-stage">-- Where are you at?</label>
+          <select class="contact-field" id="cf-stage" name="stage" data-label="Where are you at?" data-required>
+            <option value="">choose</option>
+            <option value="idea">Just an idea</option>
+            <option value="specs">I already have specs or designs</option>
+            <option value="existing">Something exists and needs improving</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cf-timing">-- Timing</label>
+          <select class="contact-field" id="cf-timing" name="timing" data-label="Timing" data-required>
+            <option value="">choose</option>
+            <option value="asap">As soon as possible</option>
+            <option value="1-3-months">Within 1–3 months</option>
+            <option value="no-rush">No rush</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cf-budget">-- Rough budget (optional)</label>
+          <select class="contact-field" id="cf-budget" name="budget" data-label="Rough budget">
+            <option value="unknown">I don't know yet</option>
+            <option value="up-to-2000">Up to €2,000</option>
+            <option value="2000-5000">€2,000–5,000</option>
+            <option value="5000-15000">€5,000–15,000</option>
+            <option value="over-15000">Over €15,000</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-cond" data-when="consulting">
+        <div class="form-group">
+          <label for="cf-company">-- Company (optional)</label>
+          <input class="contact-field" id="cf-company" name="company" type="text" autocomplete="organization" data-label="Company">
+        </div>
+        <div class="form-group">
+          <label for="cf-topic">-- About what?</label>
+          <select class="contact-field" id="cf-topic" name="topic" data-label="About what?" data-required>
+            <option value="">choose</option>
+            <option value="architecture">Software architecture</option>
+            <option value="performance">Existing code and performance</option>
+            <option value="mobile">Mobile apps</option>
+            <option value="xr">Virtual or augmented reality</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-cond" data-when="team">
+        <div class="form-group">
+          <label for="cf-tech">-- Technologies (optional)</label>
+          <input class="contact-field" id="cf-tech" name="tech" type="text" data-label="Technologies">
+        </div>
+        <div class="form-group">
+          <label for="cf-commitment">-- Commitment</label>
+          <select class="contact-field" id="cf-commitment" name="commitment" data-label="Commitment" data-required>
+            <option value="">choose</option>
+            <option value="project">Per project</option>
+            <option value="part-time">Part-time</option>
+            <option value="full-time">Full-time</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <div class="form-group">
+        <label for="cf-name">-- name</label>
+        <input class="contact-field" id="cf-name" name="name" type="text" autocomplete="name" placeholder="Mario Rossi" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cf-email">-- e-mail</label>
+        <input class="contact-field" id="cf-email" name="email" type="email" autocomplete="email" placeholder="mail@mail.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cf-phone">-- phone (optional)</label>
+        <input class="contact-field" id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+39 333 3333333">
+      </div>
+
+      <div class="form-group">
+        <label for="cf-message">-- message</label>
+        <textarea id="cf-message" name="message" rows="6" required></textarea>
+      </div>
+
+      <!-- Honeypot: humans never see or fill it -->
+      <div class="form-hp" aria-hidden="true">
+        <label for="cf-website">website</label>
+        <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" class="contact-btn">send</button>
+      <p class="form-status" role="status" aria-live="polite" data-sent="Message sent. I'll get back to you soon." data-failed="Sending failed. Try again or write to me at contact@valeriolibera.it."></p>
+      <p class="form-hint" id="cf-hint">Opens your mail app with the message filled in.</p>
+    </form>
   </div>
 
   <!-- Right Side: Details & Coordinates -->
@@ -215,6 +291,8 @@
   })();
 </script>
 
+<script src='/assets/js/contact.js?v=20261222075211'></script>
+
     </div>
 
     <footer class="footer">
@@ -224,6 +302,8 @@
     <span>VAT 15188751000</span>
     <span class="footer-sep">&middot;</span>
     <a rel="license noopener" href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
+    <span class="footer-sep">&middot;</span>
+    <a href="https://www.kloakarecords.com/" target="_blank" rel="noopener">kloaka records &#8599;</a>
   </div>
   <div class="footer-right">
     <span class="footer-theme">

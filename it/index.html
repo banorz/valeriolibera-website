@@ -36,10 +36,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- javascript includes -->
-  <script src='/assets/js/corruption.js?v=20261221190809'></script>
-  <script src='/assets/js/site.js?v=20261221190809'></script>
+  <script src='/assets/js/corruption.js?v=20261222075211'></script>
+  <script src='/assets/js/site.js?v=20261222075211'></script>
     <!-- css includes -->
-  <link rel="stylesheet" href='/css/main.css?v=20261221190809'>
+  <link rel="stylesheet" href='/css/main.css?v=20261222075211'>
 
 </head>
 
@@ -211,20 +211,20 @@
       <span class="term-label">info</span>
       <span class="term-hint">chi sono</span>
     </a>
-    <a class="term-row" href="/it/work/" data-key="2">
+    <a class="term-row" href="/it/projects/" data-key="2">
       <span class="term-tag">02</span>
-      <span class="term-label">lavoro</span>
-      <span class="term-hint">i miei progetti</span>
+      <span class="term-label">progetti</span>
+      <span class="term-hint">prodotti e open source</span>
     </a>
-    <a class="term-row" href="/it/contact/" data-key="3">
+    <a class="term-row" href="/it/work/" data-key="3">
       <span class="term-tag">03</span>
-      <span class="term-label">contatto</span>
-      <span class="term-hint">scrivimi</span>
+      <span class="term-label">lavori</span>
+      <span class="term-hint">lavori per clienti</span>
     </a>
-    <a class="term-row" href="https://www.kloakarecords.it/" target="_blank" rel="noopener" data-key="4" data-external>
+    <a class="term-row" href="/it/contact/" data-key="4">
       <span class="term-tag">04</span>
-      <span class="term-label">musica</span>
-      <span class="term-hint">kloaka records &#8599;</span>
+      <span class="term-label">contatto</span>
+      <span class="term-hint">parliamo del tuo progetto</span>
     </a>
   </nav>
 
@@ -295,7 +295,6 @@
     });
 
     rows.forEach(function (row) {
-      if (row.hasAttribute('data-external')) return;
       row.addEventListener('click', function (e) {
         if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
@@ -311,12 +310,8 @@
       var row = document.querySelector('#term-menu .term-row[data-key="' + e.key + '"]');
       if (!row) return;
       e.preventDefault();
-      if (row.hasAttribute('data-external')) {
-        window.open(row.href, '_blank', 'noopener');
-      } else {
-        row.focus();
-        leaveTo(row.href);
-      }
+      row.focus();
+      leaveTo(row.href);
     });
   })();
 </script>
@@ -329,6 +324,8 @@
     <span>P.IVA 15188751000</span>
     <span class="footer-sep">&middot;</span>
     <a rel="license noopener" href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
+    <span class="footer-sep">&middot;</span>
+    <a href="https://www.kloakarecords.com/" target="_blank" rel="noopener">kloaka records &#8599;</a>
   </div>
   <div class="footer-right">
     <span class="footer-theme">

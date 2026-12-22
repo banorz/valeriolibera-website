@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8;" />
+  
+  <script>
+    // Theme before first paint: saved choice, else the system preference.
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('vl-theme');
+        if (saved === 'dark' || saved === 'light') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <title> Valerio Libera - Sviluppatore Software </title>
+  <meta name="keywords" content="HTML,CSS,PHP,Full-Stack,Software,App,JavaScript,Ingegnere,Sviluppatore,Mobile">
+  <meta name="description" content="Ingegnere Informatico, Sviluppatore Software, Sviluppatore Web Full Stack, Analista Software, Sviluppatore App">
+  <meta name="google-site-verification" content="JOii6fJV7s7NL0_OOAKQW023EqmueCWd73XcUvDCeUU" />
+  <META NAME="geo.position" CONTENT="41.874664; 12.523595">
+  <META NAME="geo.placename" CONTENT="Italy">
+  <META NAME="geo.region" CONTENT="ita">
+  <link rel="alternate" hreflang="en" href="https://www.valeriolibera.it/projects/">
+  <link rel="alternate" hreflang="it" href="https://www.valeriolibera.it/it/projects/">
+  <link rel="alternate" hreflang="x-default" href="https://www.valeriolibera.it/projects/">
+  <link rel="icon" type="image/svg+xml" href='/assets/images/favicon.svg'>
+  <link rel="shortcut icon" type="image/png" href='/assets/images/icon.png'>
+  <meta name="og:title" property="og:title" content="Valerio Libera - Sviluppatore Software">
+  <meta property="og:image" content="/assets/images/logo-white.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- javascript includes -->
+  <script src='/assets/js/corruption.js?v=20261222075211'></script>
+  <script src='/assets/js/site.js?v=20261222075211'></script>
+    <!-- css includes -->
+  <link rel="stylesheet" href='/css/main.css?v=20261222075211'>
+
+</head>
+
+
+  <body class="default-body">
+    <a class="skip-link" href="#main-content">Vai al contenuto</a>
+
+    
+  <!-- Persistent Command Bar on Subpages -->
+  <header class="command-bar">
+    <a href="/it/" class="command-logo">
+      VALERIOLIBERA.IT
+    </a>
+    <nav class="command-nav">
+      <a href="/it/info/" class="command-link ">
+        [ 01 // INFO ]
+      </a>
+      <a href="/it/projects/" class="command-link active">
+        [ 02 // PROJECTS ]
+      </a>
+      <a href="/it/work/" class="command-link ">
+        [ 03 // WORK ]
+      </a>
+      <a href="/it/contact/" class="command-link ">
+        [ 04 // CONTACT ]
+      </a>
+    </nav>
+  </header>
+
+
+
+    <div class="main-div" id="main-content">
+        <h2>pages.progetti</h2>
+        <!-- Own products: _data/projects.yml -->
+<div class="projects-section">
+  <h3 style="font-size: 1.1em; margin-bottom: 10px;">- collection.products</h3>
+  <div class="projects-grid">
+    
+    <div class="work-card project-card">
+      <div class="project-head">
+        <div class="work-title">GiochiSconto</div>
+        <span class="project-status">[ LIVE ]</span>
+      </div>
+      <p class="work-desc">Prezzi e offerte dei videogiochi in Italia per Nintendo Switch, PlayStation, Xbox e PC, aggiornati ogni ora, con storico dei prezzi e minimi storici.</p>
+      <div class="tech-grid project-stack">
+        <span class="tech-tag">Laravel</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Redis</span><span class="tech-tag">Docker</span>
+      </div>
+      
+      <a class="ulink project-link" href="https://giochisconto.it" target="_blank" rel="noopener">visita &#8599;</a>
+      
+    </div>
+    
+    <div class="work-card project-card">
+      <div class="project-head">
+        <div class="work-title">Bandgrove</div>
+        <span class="project-status">[ LIVE ]</span>
+      </div>
+      <p class="work-desc">L'organizer per band e progetti musicali: calendario condiviso, sondaggi di disponibilità, brani con multitraccia e stems, setlist e una modalità pratica con testi, video e tablature sincronizzati. Si installa come app, anche offline.</p>
+      <div class="tech-grid project-stack">
+        <span class="tech-tag">TypeScript</span><span class="tech-tag">PWA</span><span class="tech-tag">Docker</span>
+      </div>
+      
+      <a class="ulink project-link" href="https://bandgrove.com" target="_blank" rel="noopener">visita &#8599;</a>
+      
+    </div>
+    
+    <div class="work-card project-card">
+      <div class="project-head">
+        <div class="work-title">Libra</div>
+        <span class="project-status">[ IN SVILUPPO ]</span>
+      </div>
+      <p class="work-desc">Contabilità self-hosted per freelance italiani: ore e attività, pagamenti, quanto tenere da parte per le tasse, scadenze F24 e archivio delle fatture collegato ai lavori.</p>
+      <div class="tech-grid project-stack">
+        <span class="tech-tag">TypeScript</span><span class="tech-tag">SQLite</span><span class="tech-tag">Docker</span>
+      </div>
+      
+    </div>
+    
+  </div>
+</div>
+
+<!-- Open source: _data/opensource.yml -->
+<div class="projects-section">
+  <h3 style="font-size: 1.1em; margin-bottom: 10px;">- collection.open_source</h3>
+  <ul class="oss-list">
+    
+    <li class="oss-item">
+      <a class="ulink oss-name" href="https://github.com/banorz/radtune" target="_blank" rel="noopener">radtune</a>
+      <span class="oss-lang">C++</span>
+      <span class="oss-desc">Strumento da riga di comando per regolare le GPU AMD (overclock, undervolt, limiti di potenza) tramite l'SDK ADLX.</span>
+    </li>
+    
+    <li class="oss-item">
+      <a class="ulink oss-name" href="https://github.com/banorz/nvapi-megageometry-dxr" target="_blank" rel="noopener">nvapi-megageometry-dxr</a>
+      <span class="oss-lang">C++</span>
+      <span class="oss-desc">Wrapper non ufficiale che traduce NVIDIA RTX Mega Geometry in DirectX Raytracing sulle Radeon RX 9000.</span>
+    </li>
+    
+    <li class="oss-item">
+      <a class="ulink oss-name" href="https://github.com/banorz/recberry" target="_blank" rel="noopener">recberry</a>
+      <span class="oss-lang">Python</span>
+      <span class="oss-desc">Registratore audio multicanale per Raspberry Pi con interfaccia touch e registrazione FLAC.</span>
+    </li>
+    
+    <li class="oss-item">
+      <a class="ulink oss-name" href="https://github.com/banorz/wakeduino-server" target="_blank" rel="noopener">wakeduino</a>
+      <span class="oss-lang">C++ / Flutter</span>
+      <span class="oss-desc">Accende i dispositivi della rete locale con Wake-on-LAN tramite un Arduino e un'app client.</span>
+    </li>
+    
+  </ul>
+  <p class="oss-more">
+    <a class="ulink" href="https://github.com/banorz" target="_blank" rel="noopener">tutto il resto su github &#8599;</a>
+  </p>
+</div>
+
+    </div>
+
+    <footer class="footer">
+  <div class="footer-left">
+    <span>Valerio Libera</span>
+    <span class="footer-sep">&middot;</span>
+    <span>P.IVA 15188751000</span>
+    <span class="footer-sep">&middot;</span>
+    <a rel="license noopener" href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
+    <span class="footer-sep">&middot;</span>
+    <a href="https://www.kloakarecords.com/" target="_blank" rel="noopener">kloaka records &#8599;</a>
+  </div>
+  <div class="footer-right">
+    <span class="footer-theme">
+      <button type="button" class="footer-toggle" data-set-theme="light" aria-pressed="false">CHIARO</button> / <button type="button" class="footer-toggle" data-set-theme="dark" aria-pressed="false">SCURO</button>
+    </span>
+    <span class="footer-sep">&middot;</span>
+    <span class="footer-lang">
+      
+        
+        <a href="/projects/" data-lang="en" hreflang="en">ENG</a> / <strong>ITA</strong>
+      
+    </span>
+  </div>
+
+  <script>
+    corrupt_checkProbability();
+    corrupt_init();
+  </script>
+</footer>
+
+
+  </body>
+
+</html>
