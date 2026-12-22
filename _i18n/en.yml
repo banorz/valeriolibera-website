@@ -102,5 +102,9 @@ works:
   description_kids: Experience as Corona SDK developer in making Educational 2D Game for Android/iOS platforms
   name_melapp: MelApp
   description_melapp: "Meeter's app for melanoma staging according to the AJCC TNM classification. Maintenance and development of new features for the app, built with Cordova."
+  name_followupp: FollowUpp
+  description_followupp: "Meeter's app that helps doctors manage follow-up patients, with automatic SMS reminders before each visit. Backend maintenance and migration from Lumen to Laravel, on SQL Server."
+  name_yesorno: Yes or No
+  description_yesorno: "Meeter's training app for dermatologists: quiz sessions with yes or no answers, leaderboards and news. Backend maintenance and migration from Lumen to Laravel, on SQL Server."
   name_pano: KRPano virtual tour developer
   description_pano: Developed virtual tour of Duomo di Modena for Altair4 using KRPano Framework

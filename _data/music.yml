@@ -8,8 +8,8 @@
 
 - name: Octonaut
   url: https://www.instagram.com/octonaut_band/
-  role_it: "chitarra"
-  role_en: "guitar"
+  role_it: "chitarra e voce"
+  role_en: "guitar and vocals"
   desc_it: "Psych, prog e stoner rock."
   desc_en: "Psych, prog and stoner rock."
 
@@ -22,7 +22,7 @@
 
 - name: SLUGG
   url: https://www.instagram.com/slugg_band/
-  role_it: ""
-  role_en: ""
+  role_it: "chitarra e voce"
+  role_en: "guitar and vocals"
   desc_it: "Sludge."
   desc_en: "Sludge."

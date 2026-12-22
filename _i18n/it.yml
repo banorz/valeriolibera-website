@@ -102,5 +102,9 @@ works:
   description_kids: Esperienza come sviluppatore per framework Corona SDK, realizzazione di un gioco educativo 2D per piattaforme Android/iOS
   name_melapp: MelApp
   description_melapp: "App di Meeter per la stadiazione del melanoma secondo la classificazione TNM dell'AJCC. Manutenzione e sviluppo di nuove funzioni dell'app, realizzata con Cordova."
+  name_followupp: FollowUpp
+  description_followupp: "App di Meeter che aiuta il medico a gestire i pazienti in follow-up, con promemoria SMS automatici prima delle visite. Manutenzione del backend e migrazione da Lumen a Laravel, su SQL Server."
+  name_yesorno: Yes or No
+  description_yesorno: "App di Meeter per la formazione dei dermatologi: quiz a sessioni con risposta sì o no, classifiche e news. Manutenzione del backend e migrazione da Lumen a Laravel, su SQL Server."
   name_pano: Sviluppatore tour virtuale con KRPano
   description_pano: Sviluppato tour virtuale del duomo di Modena per Altair4
