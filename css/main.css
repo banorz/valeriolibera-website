@@ -725,7 +725,7 @@ canvas {
   border: 1px solid var(--border-muted);
   padding: 4px 10px;
   background: var(--bg-elevated);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   letter-spacing: 0.05em;
   transition: all 0.2s;
 }
