@@ -27,8 +27,12 @@ info:
 projects:
   status_live: "[ LIVE ]"
   status_dev: "[ IN DEVELOPMENT ]"
+  status_request: "[ ON REQUEST ]"
   visit: "visit"
+  cta_contact: "Contact me to get access"
+  screenshot_of: "Screenshot of"
   all_on_github: "everything else on github"
+  music_intro: "When I'm not writing code, I play and record music."
 contact:
   intro: "Got an idea for a project? Need advice for your company? Tell me what you need."
   need: "What do you need?"
@@ -83,6 +87,7 @@ contact:
 work:
   cv: more in the
 works:
+  private_preview: "[ private preview ]"
   name_chromos: Chromos
   description_chromos: Web platform for the AI-assisted restoration and colourisation of microfilms of historical manuscripts. Designed and developed for Altair4 Multimedia as part of the EcoMic platform. Laravel, Vue 3, PostgreSQL.
   name_conspector: Conspector
@@ -95,7 +100,7 @@ works:
   description_egy: Developed Ancient Egypt 3D, an app for Android and Windows devices which permits to explore Altair 4 multimedia contents about Egypt. The app is developed in a native environment and is focused on multimedia interactions.<br>
   name_kids: Happy Kids Games
   description_kids: Experience as Corona SDK developer in making Educational 2D Game for Android/iOS platforms
-  name_cordo: Cordova App Maintenance
-  description_cordo: Maintenance and development of new features for some apps made by StepApp. The apps were realized using Cordova Framework for a client in the medical field.
+  name_melapp: MelApp
+  description_melapp: "Meeter's app for melanoma staging according to the AJCC TNM classification. Maintenance and development of new features for the app, built with Cordova."
   name_pano: KRPano virtual tour developer
   description_pano: Developed virtual tour of Duomo di Modena for Altair4 using KRPano Framework

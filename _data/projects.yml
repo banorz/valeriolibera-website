@@ -1,11 +1,14 @@
-# Own products, shown on /projects/ (projects.html).
-# status: live | dev (labels in _i18n under projects.status_*). url is optional.
-- name: GiochiSconto
-  url: https://giochisconto.it
-  status: live
-  stack: [Laravel, PostgreSQL, Redis, Docker]
-  desc_it: "Prezzi e offerte dei videogiochi in Italia per Nintendo Switch, PlayStation, Xbox e PC, aggiornati ogni ora, con storico dei prezzi e minimi storici."
-  desc_en: "Video game prices and deals in Italy for Nintendo Switch, PlayStation, Xbox and PC, updated every hour, with price history and all-time lows."
+# Own products, shown on /projects/ (projects.html) in this order.
+# status: live | dev | request (labels in _i18n under projects.status_*).
+# Optional: url ("visit" link), cta: contact (link to the contact page instead),
+# image (file in assets/images/projects/, with image_width / image_height),
+# image_position: left (keep the left side when the image is cropped).
+- name: Libra
+  status: request
+  cta: contact
+  stack: [TypeScript, SQLite, Docker]
+  desc_it: "Contabilità self-hosted per freelance e piccole società italiane: ore e attività, pagamenti, quanto tenere da parte per le tasse, scadenze F24 e archivio delle fatture collegato ai lavori."
+  desc_en: "Self-hosted bookkeeping for Italian freelancers and small companies: hours and tasks, payments, how much to set aside for taxes, F24 deadlines and an invoice archive linked to each job."
 
 - name: Bandgrove
   url: https://bandgrove.com
@@ -14,8 +17,13 @@
   desc_it: "L'organizer per band e progetti musicali: calendario condiviso, sondaggi di disponibilità, brani con multitraccia e stems, setlist e una modalità pratica con testi, video e tablature sincronizzati. Si installa come app, anche offline."
   desc_en: "The organizer for bands and music projects: shared calendar, availability polls, songs with multitracks and stems, setlists and a practice mode with synced lyrics, videos and tabs. Installs as an app and works offline."
 
-- name: Libra
-  status: dev
-  stack: [TypeScript, SQLite, Docker]
-  desc_it: "Contabilità self-hosted per freelance italiani: ore e attività, pagamenti, quanto tenere da parte per le tasse, scadenze F24 e archivio delle fatture collegato ai lavori."
-  desc_en: "Self-hosted bookkeeping for Italian freelancers: hours and tasks, payments, how much to set aside for taxes, F24 deadlines and an invoice archive linked to each job."
+- name: GiochiSconto
+  url: https://giochisconto.it
+  status: live
+  image: giochisconto.jpg
+  image_width: 900
+  image_height: 540
+  image_position: left
+  stack: [Laravel, PostgreSQL, Redis, Docker]
+  desc_it: "Prezzi e offerte dei videogiochi in Italia per Nintendo Switch, PlayStation, Xbox e PC, aggiornati ogni ora, con storico dei prezzi e minimi storici."
+  desc_en: "Video game prices and deals in Italy for Nintendo Switch, PlayStation, Xbox and PC, updated every hour, with price history and all-time lows."

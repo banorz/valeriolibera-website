@@ -1,16 +1,22 @@
 <div class="works-grid">
   {% assign ordered_works = site.works | sort:"order_number" %}
   {% for work in ordered_works %}
-    {% capture picture %}{{work.slug}}.png{% endcapture %}
-    {% comment %} image: false = no assets/images/works/<slug>.png for this work {% endcomment %}
-    <div class="work-card{% if work.image == false %} no-image{% endif %}">
+    {% comment %}
+      image: file in assets/images/works/; without it the card shows a placeholder.
+      image_position: left keeps the left side (logo) when the image is cropped.
+    {% endcomment %}
+    <div class="work-card">
       <div class="work-title">{% t work.name %}</div>
 
-      {% if work.image != false %}
+      {% if work.image %}
       <div class="work-image-wrapper">
         {% if work.link %}<a href="{{ work.link }}" target="_blank" rel="noopener">{% endif %}
-          <img src="{{ '/assets/images/works/' | prepend: site.baseurl_root | append: picture }}" alt="{% t work.name %}">
+          <img{% if work.image_position == "left" %} class="crop-left"{% endif %} src="{{ '/assets/images/works/' | prepend: site.baseurl_root | append: work.image }}" alt="{% t work.name %}" loading="lazy">
         {% if work.link %}</a>{% endif %}
+      </div>
+      {% else %}
+      <div class="work-image-wrapper work-image-placeholder">
+        <span>{% t works.private_preview %}</span>
       </div>
       {% endif %}
 
@@ -18,7 +24,7 @@
         {% t work.description %}
       </div>
 
-      {% if work.image == false and work.link %}
+      {% if work.link %}
       <a class="ulink work-link" href="{{ work.link }}" target="_blank" rel="noopener">{% t projects.visit %} &#8599;</a>
       {% endif %}
     </div>

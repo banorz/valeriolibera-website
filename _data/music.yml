@@ -1,0 +1,28 @@
+# Studio and bands, shown on /projects/ (projects.html). role_it / role_en may be empty.
+- name: Kloaka Records
+  url: https://www.kloakarecords.com/
+  role_it: "studio"
+  role_en: "studio"
+  desc_it: "Il mio studio di registrazione: produzione, registrazione e mix."
+  desc_en: "My recording studio: production, recording and mixing."
+
+- name: Octonaut
+  url: https://www.instagram.com/octonaut_band/
+  role_it: "chitarra"
+  role_en: "guitar"
+  desc_it: "Psych, prog e stoner rock."
+  desc_en: "Psych, prog and stoner rock."
+
+- name: KREBSindustries
+  url: https://www.instagram.com/krebs_industries/
+  role_it: "batteria"
+  role_en: "drums"
+  desc_it: "Collettivo noise, ambient e math."
+  desc_en: "Noise, ambient and math collective."
+
+- name: SLUGG
+  url: https://www.instagram.com/slugg_band/
+  role_it: ""
+  role_en: ""
+  desc_it: "Sludge."
+  desc_en: "Sludge."

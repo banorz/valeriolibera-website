@@ -2,5 +2,7 @@
 name: works.name_mela
 description: works.description_mela
 link: https://www.melarossa.it/
-order_number: 4
+image: mela.jpg
+image_position: left
+order_number: 3
 ---
