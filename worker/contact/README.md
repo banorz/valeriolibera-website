@@ -10,7 +10,7 @@ Tutti i comandi `wrangler` vanno lanciati da `worker/contact/`.
 
 1. **Bot**: su Telegram scrivi a `@BotFather`, comando `/newbot`. Ti dà il token: è un segreto, non va scritto in nessun file.
 2. **Chat id**: apri la chat con il nuovo bot, premi *Avvia* e mandagli un messaggio (un bot non può scriverti per primo). Poi apri nel browser `https://api.telegram.org/bot<TOKEN>/getUpdates` e copia il numero in `message.chat.id`.
-3. Scrivi il numero in `TELEGRAM_CHAT_ID` dentro `wrangler.toml`, tra virgolette.
+3. Imposta il numero come segreto: `npx wrangler secret put TELEGRAM_CHAT_ID` (non va scritto in `wrangler.toml`, il repository è pubblico).
 4. Accedi a Cloudflare e imposta il segreto:
    ```bash
    npx wrangler login

@@ -1,0 +1,57 @@
+# Backend del form contatti. Istruzioni in README.md.
+name = "valeriolibera-contact"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "www.valeriolibera.it/api/contact", zone_name = "valeriolibera.it" },
+  { pattern = "www.valeriolibera.it/api/contact/m/*", zone_name = "valeriolibera.it" }
+]
+
+# Segreti: NON scriverli qui. Si impostano con:
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put BREVO_API_KEY        (facoltativo)
+#   npx wrangler secret put IP_HASH_SALT         (consigliato con l'archivio)
+[vars]
+MAIL_FROM = ""         # solo Brevo: mittente verificato, es. sito@valeriolibera.it
+MAIL_TO = ""           # solo Brevo: chi riceve le notifiche
+ALLOWED_ORIGINS = ""   # origini extra separate da virgola; in produzione resta vuoto
+PUBLIC_BASE_URL = ""   # origine dei link all'archivio; vuoto = https://www.valeriolibera.it
+# Limiti antispam sui messaggi accettati (valgono solo con l'archivio attivo).
+# Numeri interi da 1 in su; un valore non valido equivale al default.
+LIMIT_IP_DAY = "5"     # per visitatore, per giorno UTC (default 5)
+LIMIT_HOUR = "10"      # in totale, nell'ultima ora (default 10)
+LIMIT_DAY = "30"       # in totale, nelle ultime 24 ore (default 30)
+
+# Limiti sulle raffiche, per IP. period può essere solo 10 o 60 secondi;
+# namespace_id deve essere unico nell'account. Richiede wrangler 4.36.0 o successivo.
+[[ratelimits]]
+name = "RATE_LIMIT"    # invii del modulo
+namespace_id = "7301"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+[[ratelimits]]
+name = "READ_LIMIT"    # aperture delle pagine dell'archivio
+namespace_id = "7302"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+# Solo i messaggi di errore del Worker (canale e stato HTTP). I log di
+# invocazione sono spenti perché contengono gli header dei visitatori
+# e gli indirizzi delle pagine dell'archivio.
+[observability.logs]
+enabled = true
+invocation_logs = false
+
+# Archivio facoltativo: togli il commento solo dopo aver creato il database
+# (README.md, "Archivio") e incolla il suo id. Senza, il Worker funziona lo stesso.
+[[d1_databases]]
+binding = "DB"
+database_name = "valeriolibera-contact"
+database_id = "40b7ed77-bac7-4601-bf13-a2a178277e94"
