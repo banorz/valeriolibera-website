@@ -30,6 +30,7 @@ const BREVO_NAME_MAX = 70;
 
 export const TYPES = {
   project: 'Progetto',
+  quote: 'Preventivo',
   consulting: 'Consulenza',
   team: 'Team',
   other: 'Altro'

@@ -180,6 +180,10 @@ const CASES = {
     { stage: 'specs', timing: 'asap', budget: '2000-5000' },
     ['A che punto sei: Ho già specifiche o design', 'Tempi: Appena possibile', 'Budget indicativo: 2.000–5.000 €']
   ],
+  quote: [
+    { stage: 'existing', timing: 'no-rush', budget: 'unknown' },
+    ['A che punto sei: Esiste già qualcosa da migliorare', 'Tempi: Senza fretta', 'Budget indicativo: Non lo so ancora']
+  ],
   consulting: [{ company: 'Acme', topic: 'other' }, ['Azienda: Acme', 'Su cosa: Altro']],
   team: [{ tech: '', commitment: 'project' }, ['Impegno: A progetto']],
   other: [{}, []]

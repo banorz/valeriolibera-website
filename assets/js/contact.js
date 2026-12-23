@@ -84,7 +84,7 @@
     var r = checkedRadio();
     var type = r ? r.value : '';
     Array.prototype.forEach.call(groups, function (g) {
-      var on = g.getAttribute('data-when') === type;
+      var on = !!type && (' ' + g.getAttribute('data-when') + ' ').indexOf(' ' + type + ' ') !== -1;
       g.hidden = !on;
       g.disabled = !on;
     });
@@ -102,7 +102,7 @@
 
   function collect() {
     var r = checkedRadio();
-    var group = form.querySelector('.form-cond[data-when="' + r.value + '"]');
+    var group = form.querySelector('.form-cond[data-when~="' + r.value + '"]');
     var details = [];
     if (group) {
       Array.prototype.forEach.call(group.querySelectorAll('input, select, textarea'), function (el) {

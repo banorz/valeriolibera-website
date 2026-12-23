@@ -16,6 +16,7 @@ permalink: /contact/
         <legend>-- {% t contact.need %}</legend>
         <div class="choice-list">
           <label class="choice"><input type="radio" name="type" value="project" data-subject="{% t contact.subject_project %}" required><span>{% t contact.type_project %}</span></label>
+          <label class="choice"><input type="radio" name="type" value="quote" data-subject="{% t contact.subject_quote %}"><span>{% t contact.type_quote %}</span></label>
           <label class="choice"><input type="radio" name="type" value="consulting" data-subject="{% t contact.subject_consulting %}"><span>{% t contact.type_consulting %}</span></label>
           <label class="choice"><input type="radio" name="type" value="team" data-subject="{% t contact.subject_team %}"><span>{% t contact.type_team %}</span></label>
           <label class="choice"><input type="radio" name="type" value="other" data-subject="{% t contact.subject_other %}"><span>{% t contact.type_other %}</span></label>
@@ -24,7 +25,7 @@ permalink: /contact/
 
       <!-- Conditional groups: hidden and disabled by contact.js until their type is chosen.
            Without JS they all stay visible; required is added by JS (data-required). -->
-      <fieldset class="form-cond" data-when="project">
+      <fieldset class="form-cond" data-when="project quote">
         <div class="form-group">
           <label for="cf-stage">-- {% t contact.stage %}</label>
           <select class="contact-field" id="cf-stage" name="stage" data-label="{% t contact.stage %}" data-required>
