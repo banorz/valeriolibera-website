@@ -51,10 +51,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- javascript includes -->
-  <script src='/assets/js/corruption.js?v=20261222091427'></script>
-  <script src='/assets/js/site.js?v=20261222091427'></script>
+  <script src='/assets/js/corruption.js?v=20261223112340'></script>
+  <script src='/assets/js/site.js?v=20261223112340'></script>
     <!-- css includes -->
-  <link rel="stylesheet" href='/css/main.css?v=20261222091427'>
+  <link rel="stylesheet" href='/css/main.css?v=20261223112340'>
 
 </head>
 
@@ -100,6 +100,7 @@
         <legend>-- What do you need?</legend>
         <div class="choice-list">
           <label class="choice"><input type="radio" name="type" value="project" data-subject="Project" required><span>I have an idea for a project</span></label>
+          <label class="choice"><input type="radio" name="type" value="quote" data-subject="Quote"><span>I need a quote</span></label>
           <label class="choice"><input type="radio" name="type" value="consulting" data-subject="Consulting"><span>I need advice for my company</span></label>
           <label class="choice"><input type="radio" name="type" value="team" data-subject="Team"><span>I'm looking for a developer for my team</span></label>
           <label class="choice"><input type="radio" name="type" value="other" data-subject="Other"><span>Something else</span></label>
@@ -108,7 +109,7 @@
 
       <!-- Conditional groups: hidden and disabled by contact.js until their type is chosen.
            Without JS they all stay visible; required is added by JS (data-required). -->
-      <fieldset class="form-cond" data-when="project">
+      <fieldset class="form-cond" data-when="project quote">
         <div class="form-group">
           <label for="cf-stage">-- Where are you at?</label>
           <select class="contact-field" id="cf-stage" name="stage" data-label="Where are you at?" data-required>
@@ -291,7 +292,7 @@
   })();
 </script>
 
-<script src='/assets/js/contact.js?v=20261222091427'></script>
+<script src='/assets/js/contact.js?v=20261223112340'></script>
 
     </div>
 
@@ -302,8 +303,6 @@
     <span>VAT 15188751000</span>
     <span class="footer-sep">&middot;</span>
     <a rel="license noopener" href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
-    <span class="footer-sep">&middot;</span>
-    <a href="https://www.kloakarecords.com/" target="_blank" rel="noopener">kloaka records &#8599;</a>
   </div>
   <div class="footer-right">
     <span class="footer-theme">
